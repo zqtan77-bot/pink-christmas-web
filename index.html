@@ -254,6 +254,20 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
       const firstPartDuration=firstMessage.length*charInterval+1100;
       setTimeout(()=>line.classList.add('reveal-final'),firstPartDuration);
     },10300);
+   <audio id="bgMusic" autoplay loop>
+  <source src="music/music/christmas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const music = document.getElementById("bgMusic");
+
+  music.volume = 0.5;
+
+  window.addEventListener("load", () => {
+    music.play().catch(() => {
+      console.log("浏览器暂时阻止自动播放");
+    });
+  });
   });
 })();
 </script>
