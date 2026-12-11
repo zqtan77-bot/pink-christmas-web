@@ -4,19 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Merry Christmas 我最爱的爱人</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03030b;color:#fff;font-family:Georgia,'Microsoft YaHei',serif}canvas{display:block;width:100%;height:100%;touch-action:none}#title{position:fixed;left:6.5%;top:18%;z-index:2;pointer-events:none;color:#fffafd;font-size:clamp(20px,3.5vw,46px);line-height:1.5;text-shadow:0 0 8px #ffc6e8,0 0 22px #f06ab5;white-space:pre-line;opacity:0}
-#loveLine{position:fixed;left:6.5%;top:calc(18% + 5.1em);width:min(46vw,650px);z-index:2;pointer-events:none;color:#ffe5f1;font:clamp(13px,1.35vw,18px)/1.95 'Microsoft YaHei',sans-serif;text-shadow:0 0 10px #f06ab5,0 0 22px rgba(255,90,177,.5);letter-spacing:.045em}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03030b;color:#fff;font-family:Georgia,'Microsoft YaHei',serif}canvas{display:block;width:100%;height:100%;touch-action:none}#title{position:fixed;left:6.8%;top:18%;z-index:2;pointer-events:none;color:#fffafd;font-size:clamp(20px,3.5vw,46px);line-height:1.5;text-shadow:0 0 8px #ffc6e8,0 0 22px #f06ab5;white-space:pre-line;opacity:0}
+/* 可调整小字位置：改这里的 6.4em 数值即可上下移动；数值越大越靠下 */
+:root{--love-line-top:calc(18% + 6.4em)}
+#loveLine{position:fixed;left:6.5%;top:var(--love-line-top);width:min(46vw,650px);z-index:2;pointer-events:none;color:#ffe5f1;font:clamp(13px,1.35vw,18px)/1.95 'Microsoft YaHei',sans-serif;text-shadow:0 0 10px #f06ab5,0 0 22px rgba(255,90,177,.5);letter-spacing:.045em}
 #loveLine .char{display:inline-block;opacity:0;transform:translateY(18px) scale(.82) rotateX(35deg);filter:blur(8px);transition:none}
- #loveLine.reveal .char{animation:letterBloom .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*.075s)}
+ #loveLine.reveal .char:not(.final){animation:letterBloom .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*.075s)}
  #loveLine .char.final{animation-duration:1.35s}
-#loveLine .char.final{color:#ff9dcc;font-weight:700;text-shadow:0 0 9px #ff8fc9,0 0 22px #ff4fa8,0 0 38px #d65cff}#loveLine.reveal .char.final{animation:letterBloom 1.2s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 2s ease-in-out 1.3s infinite}
- #loveLine.reveal .char.final{animation:letterBloom 1.2s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 2s ease-in-out 1.3s infinite}
+#loveLine .char.final{color:#ff9dcc;font-weight:700;text-shadow:0 0 9px #ff8fc9,0 0 22px #ff4fa8,0 0 38px #d65cff}#loveLine.reveal-final .char.final{animation:letterBloom 1.2s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 2s ease-in-out 1.3s infinite}
+ #loveLine.reveal-final .char.final{animation:letterBloom 1.2s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 2s ease-in-out 1.3s infinite}
 #intro{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(25,8,35,.97),rgba(3,3,11,1));color:#ffe4f1;text-align:center;transition:opacity 1.4s ease,visibility 1.4s ease}#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-card{padding:30px 26px;max-width:90vw}#startSurprise{margin-top:30px;padding:13px 28px;border:1px solid rgba(255,170,220,.8);border-radius:999px;background:linear-gradient(135deg,rgba(255,105,180,.28),rgba(150,80,255,.22));color:#fff0f8;font:15px system-ui;letter-spacing:.16em;box-shadow:0 0 18px #ff6db5;cursor:pointer;animation:buttonPulse 1.8s ease-in-out infinite alternate}#startSurprise:active{transform:scale(.96)}#meteorLayer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;opacity:0}#meteorLayer.active{opacity:1}.meteor{position:absolute;top:-15%;left:var(--x);width:2px;height:var(--len);background:linear-gradient(to bottom,transparent,#fff,#ffc1e6,transparent);filter:drop-shadow(0 0 7px #ff9ed0);transform:rotate(42deg);animation:meteorFall var(--dur) ease-in var(--delay) both}.meteor:after{content:'';position:absolute;bottom:0;left:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #ffb5dd}.mini-tree{position:fixed;z-index:1;bottom:7%;width:clamp(55px,9vw,115px);height:clamp(95px,17vw,190px);opacity:0;pointer-events:none;filter:drop-shadow(0 0 15px rgba(75,255,190,.3));transition:opacity 2s ease}.mini-tree.left{left:3%}.mini-tree.right{right:3%;transform:scale(.78);transform-origin:bottom}.mini-tree:before{content:'✦';position:absolute;top:-18px;left:42%;color:#ffe5a1;font-size:20px;text-shadow:0 0 15px #fff}.mini-tree:after{content:'';position:absolute;inset:12px 0 0;background:linear-gradient(135deg,transparent 34%,rgba(25,190,130,.95) 35% 65%,transparent 66%) 50% 0/100% 34% no-repeat,linear-gradient(135deg,transparent 34%,rgba(20,155,110,.95) 35% 65%,transparent 66%) 50% 28%/100% 38% no-repeat,linear-gradient(135deg,transparent 34%,rgba(15,125,95,.95) 35% 65%,transparent 66%) 50% 60%/100% 40% no-repeat}body.tree-ready .mini-tree{opacity:.72}@keyframes buttonPulse{to{box-shadow:0 0 30px #ff6db5,0 0 55px rgba(190,90,255,.5)}}@keyframes meteorFall{0%{transform:translate3d(0,0,0) rotate(42deg);opacity:0}8%{opacity:1}100%{transform:translate3d(-55vw,125vh,0) rotate(42deg);opacity:0}}
 #intro div{font:clamp(22px,4vw,46px) Georgia,serif;letter-spacing:.12em;text-shadow:0 0 18px #ff8bc8,0 0 45px #ff4fa8;animation:introPulse 1.5s ease-in-out infinite alternate}
 #intro small{display:block;margin-top:14px;font:12px system-ui;letter-spacing:.18em;color:#f3cce0}
 @keyframes buttonPulse{to{box-shadow:0 0 30px #ff6db5,0 0 55px rgba(190,90,255,.5)}}@keyframes meteorFall{0%{transform:translate3d(0,0,0) rotate(42deg);opacity:0}8%{opacity:1}100%{transform:translate3d(-55vw,125vh,0) rotate(42deg);opacity:0}}@keyframes finalLoveGlow{0%,100%{color:#ffb3d8;text-shadow:0 0 10px #ff8fc9,0 0 25px #ff4fa8,0 0 42px #d65cff;transform:scale(1)}50%{color:#fff0fa;text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 58px #ff39b5,0 0 78px #b85cff;transform:scale(1.12)}}@keyframes letterBloom{0%{opacity:0;transform:translateY(18px) scale(.82) rotateX(35deg);filter:blur(8px)}55%{opacity:1;filter:blur(0);text-shadow:0 0 22px #ff9dcc,0 0 35px #ff6db5}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}}
  @keyframes finalLoveGlow{0%,100%{color:#ffb3d8;text-shadow:0 0 10px #ff8fc9,0 0 25px #ff4fa8,0 0 42px #d65cff;transform:translateY(0) scale(1)}50%{color:#fff0fa;text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 58px #ff39b5,0 0 78px #b85cff;transform:translateY(-2px) scale(1.12)}}
-@media(max-width:700px){#title{left:5%;top:9%;font-size:clamp(20px,6vw,32px)}#loveLine{left:5%;top:calc(9% + 4.5em);width:90vw;font-size:clamp(12px,3.2vw,15px);line-height:1.75;text-shadow:0 1px 5px #03030b,0 0 12px #f06ab5}#loveLine.reveal .char{animation-delay:calc(var(--i)*.045s)}}
+@media(max-width:700px){:root{--love-line-top:calc(9% + 5.7em)}#title{left:5%;top:9%;font-size:clamp(20px,6vw,32px)}#loveLine{left:5%;top:var(--love-line-top);width:90vw;font-size:clamp(12px,3.2vw,15px);line-height:1.75;text-shadow:0 1px 5px #03030b,0 0 12px #f06ab5}#loveLine.reveal .char:not(.final){animation-delay:calc(var(--i)*.045s)}}
 .float-heart{position:fixed;z-index:1;bottom:-8vh;left:var(--x);font-size:var(--s);color:#ff8fc9;text-shadow:0 0 12px #ff4fa8;pointer-events:none;animation:heartRise var(--d) linear var(--delay) infinite;opacity:0}@keyframes titleReveal{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes titleGlow{from{text-shadow:0 0 8px #ffc6e8,0 0 22px #f06ab5}to{text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 52px #d65cff}}@keyframes softReveal{to{opacity:.95}}@keyframes introFade{0%{opacity:1;visibility:visible}82%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes introPulse{to{transform:scale(1.05);text-shadow:0 0 28px #ff9ccc,0 0 48px #e94da7}}@keyframes heartRise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:.75}80%{opacity:.55}100%{transform:translate3d(var(--drift),-115vh,0) rotate(25deg) scale(1.2);opacity:0}}#hint{position:fixed;left:0;right:0;bottom:12px;text-align:center;font:12px system-ui;color:rgba(210,220,255,.55);pointer-events:none}#status{position:fixed;right:12px;top:10px;font:11px system-ui;color:#9aa5c7;opacity:.5;pointer-events:none}#error{position:fixed;inset:0;display:none;place-items:center;padding:28px;text-align:center;background:#070510;color:#ffd9ed;font:16px/1.6 system-ui;z-index:5}
 
 #audioPanel{position:fixed;z-index:6;right:14px;bottom:42px;width:min(310px,calc(100vw - 28px));padding:13px 14px;border:1px solid rgba(255,190,225,.32);border-radius:16px;background:rgba(12,8,23,.78);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.35);font:12px/1.5 system-ui,sans-serif;color:#ffe8f4}#audioPanel .audioTitle{font:14px Georgia,serif;color:#ffd1e8;margin-bottom:8px}#audioPanel .audioRow{display:flex;align-items:center;gap:8px;margin-top:8px}#audioPanel button,#audioPanel label.fileButton{border:1px solid rgba(255,180,220,.42);border-radius:999px;background:rgba(255,130,190,.14);color:#ffe8f4;padding:7px 11px;font:12px system-ui;cursor:pointer}#audioPanel button:hover,#audioPanel label.fileButton:hover{background:rgba(255,130,190,.28)}#audioPanel input[type=range]{width:100%;accent-color:#ff8fc9}#audioPanel input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,225,.25);border-radius:8px;padding:7px;color:#fff;width:100%}#audioPanel .muted{color:rgba(255,232,244,.65);font-size:10px}#audioPanel input[type=file]{display:none}@media(max-width:520px){#audioPanel{right:10px;bottom:42px;width:min(290px,calc(100vw - 20px));padding:10px 12px}#hint{bottom:8px;font-size:10px}}
@@ -189,18 +191,27 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
 
 <script>
 (()=>{
-  const message='这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我，我爱你小宝宝';
+  // 前半段文字先逐字出现；最后一句「我爱你小宝宝」稍后再以粉色发光效果出现。
+  const firstMessage='这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我';
+  const finalMessage='我爱你小宝宝';
   const line=document.getElementById('loveLine');
   const intro=document.getElementById('intro');
   const start=document.getElementById('startSurprise');
   const meteorLayer=document.getElementById('meteorLayer');
   const title=document.getElementById('title');
   const frag=document.createDocumentFragment();
-  [...message].forEach((ch,i)=>{
+  [...firstMessage].forEach((ch,i)=>{
     const span=document.createElement('span');
-    span.className='char'+(i>=message.length-6?' final':'');
+    span.className='char';
     span.style.setProperty('--i',i);
-    span.textContent=ch===' '?'\\u00a0':ch;
+    span.textContent=ch===' '?'\u00a0':ch;
+    frag.appendChild(span);
+  });
+  [...finalMessage].forEach((ch,i)=>{
+    const span=document.createElement('span');
+    span.className='char final';
+    span.style.setProperty('--i',i);
+    span.textContent=ch;
     frag.appendChild(span);
   });
   line.appendChild(frag);
@@ -224,7 +235,6 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
       meteorLayer.appendChild(m);
     }
 
-    // Trigger the WebGL tree formation after the first sweep of shooting stars.
     window.dispatchEvent(new Event('christmas-surprise-start'));
     setTimeout(()=>document.body.classList.add('tree-ready'),4200);
     setTimeout(()=>{
@@ -232,9 +242,15 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
       meteorLayer.innerHTML='';
     },4700);
 
-    // The greeting appears only after the particle tree has finished assembling.
+    // Title first, then the long message character by character, then the pink love phrase.
     setTimeout(()=>{title.style.animation='titleReveal 2.8s ease forwards,titleGlow 3.5s ease-in-out 2.8s infinite alternate';},8500);
-    setTimeout(()=>line.classList.add('reveal'),10300);
+    setTimeout(()=>{
+      line.classList.add('reveal');
+      const isMobile=window.matchMedia('(max-width:700px)').matches;
+      const charInterval=isMobile?45:75;
+      const firstPartDuration=firstMessage.length*charInterval+1100;
+      setTimeout(()=>line.classList.add('reveal-final'),firstPartDuration);
+    },10300);
   });
 })();
 </script>
