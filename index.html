@@ -27,7 +27,8 @@
 (()=> {
   const el = document.getElementById('loveLine');
   if (!el) return;
-  const message = '这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我，我爱你小宝宝';
+  const message = '这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我，<br>
+   我爱你小宝宝';
   const frag = document.createDocumentFragment();
   [...message].forEach((ch, i) => {
     const span = document.createElement('span');
@@ -56,9 +57,7 @@
   <div class="audioRow"><span>音量</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.65"></div>
   <div class="audioRow"><input id="musicPath" type="text" placeholder="GitHub 音乐路径，例如 music/song.mp3"><button id="loadMusicPath" type="button">载入</button></div>
   <div class="muted" id="musicStatus">正在尝试自动播放；若浏览器阻止，请点击「开启圣诞惊喜」开始音乐。</div>
-  <audio id="christmasAudio"
-src="./music/music/christmas.mp3"
-loop preload="auto"></audio>
+  <audio id="christmasAudio" src="./music/music/christmas.mp3" loop preload="auto"></audio>
 </div>
 <script>
 (()=>{'use strict';
@@ -256,8 +255,6 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
       const firstPartDuration=firstMessage.length*charInterval+1100;
       setTimeout(()=>line.classList.add('reveal-final'),firstPartDuration);
     },10300);
-    });
-  });
   });
 })();
 </script>
