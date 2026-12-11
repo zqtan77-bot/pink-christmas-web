@@ -3,100 +3,387 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Merry Christmas, My Love 💗</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;overflow:hidden;
- background:radial-gradient(ellipse at center,#32152f,#090711 75%);
- color:white;font-family:Georgia,serif;
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;background:#050308;
 }
-canvas{display:block;position:fixed;inset:0}
-.message{
- position:fixed;top:7%;width:100%;
+body{font-family:Georgia,serif;color:#ffe4f4}
+canvas{
+ display:block;width:100%;height:100%;
+ touch-action:none;
+}
+.heading{
+ position:fixed;top:25px;left:10px;right:10px;
  text-align:center;pointer-events:none;
- text-shadow:0 0 18px #ff80cf;
+ text-shadow:0 0 12px #ff65c8,0 0 28px #f0009b;
 }
-h1{font-size:clamp(27px,6vw,48px);color:#ffc4eb;margin:0 0 12px}
-p{font-size:17px;color:#ffe1f3}
+h1{
+ margin:0;color:#ffd2ed;
+ font-size:clamp(25px,5vw,48px);
+ font-weight:400;
+}
+.subtitle{margin-top:9px;color:#ffc0e5}
 .hint{
- position:fixed;bottom:5%;width:100%;
- text-align:center;color:#f6b9df;font-size:13px;
- pointer-events:none
+ position:fixed;bottom:18px;width:100%;
+ text-align:center;color:#f5b6dc;
+ font:12px system-ui;pointer-events:none;
 }
 </style>
 </head>
 <body>
-<div class="message">
-<h1>Merry Christmas, My Love ❤️</h1>
-<p>You make my world sparkle ✨</p>
+
+<div class="heading">
+<h1>Merry Christmas, My Love 💗</h1>
+<div class="subtitle">You make my world sparkle ✨</div>
 </div>
-<canvas id="tree"></canvas>
+
+<canvas id="scene"></canvas>
 <div class="hint">Touch & drag to rotate · Made with love 💗</div>
+
 <script>
-const c=document.getElementById('tree');
-const ctx=c.getContext('2d');
-let w,h,points=[],angle=0,drag=false,lastX=0;
+const TREE_POINTS=50000;
+const GROUND_POINTS=4000;
+const STAR_POINTS=1200;
+const HEART_POINTS=1000;
+const SNOW_POINTS=10;
+
+const TAU=Math.PI*2;
+const TREE_HEIGHT=12;
+const CAM_DIST=13;
+const CAM_HEIGHT=6;
+const PITCH=-0.25;
+
+const canvas=document.getElementById("scene");
+const ctx=canvas.getContext("2d");
+
+let W,H,DPR;
+let angle=0;
+let dragging=false;
+let lastX=0;
+let lastTime=0;
+
+const rand=(a,b)=>a+Math.random()*(b-a);
+
 function resize(){
- w=c.width=innerWidth*devicePixelRatio;
- h=c.height=innerHeight*devicePixelRatio;
- c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- w=innerWidth;h=innerHeight;
+ DPR=Math.min(devicePixelRatio||1,1.5);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*DPR;
+ canvas.height=H*DPR;
+ ctx.setTransform(DPR,0,0,DPR,0,0);
 }
-addEventListener('resize',resize);resize();
-for(let i=0;i<1100;i++){
- let y=Math.random();
- let a=Math.random()*Math.PI*2;
- let r=(1-y)*125*Math.sqrt(Math.random());
- points.push({y,a,r,s:Math.random()*2+0.5,
- hue:Math.random()*35+310,phase:Math.random()*6.28});
+resize();
+addEventListener("resize",resize);
+
+function color(r,g,b){
+ return `rgb(${r|0},${g|0},${b|0})`;
 }
-let stars=Array.from({length:100},()=>({
- x:Math.random(),y:Math.random(),s:Math.random()*2+0.5
-}));
-function draw(){
- ctx.clearRect(0,0,w,h);
- let cx=w/2,cy=h*0.55;
- stars.forEach(s=>{
- ctx.fillStyle='rgba(255,210,245,.65)';
- ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.s,0,Math.PI*2);ctx.fill();
- });
- let projected=points.map(p=>{
- let a=p.a+angle;
- let x=Math.cos(a)*p.r;
- let z=Math.sin(a)*p.r;
- let scale=430/(430+z);
- return {x:cx+x*scale,y:cy-250*p.y*scale,
- s:p.s*scale,z,h:p.hue,phase:p.phase};
- }).sort((a,b)=>a.z-b.z);
- projected.forEach(p=>{
- let glow=.55+.45*Math.sin(Date.now()*.002+p.phase);
- ctx.beginPath();
- ctx.fillStyle=`hsla(${p.h},100%,${65+glow*20}%,${.55+glow*.4})`;
- ctx.shadowBlur=10*glow;ctx.shadowColor='#ff70cf';
- ctx.arc(p.x,p.y,p.s*(.7+glow*.4),0,Math.PI*2);
- ctx.fill();
- });
- ctx.shadowBlur=0;
- let top=cy-265;
- ctx.fillStyle='#fff0a8';ctx.shadowBlur=25;
- ctx.shadowColor='#ffd6fa';ctx.font='34px serif';
- ctx.textAlign='center';ctx.fillText('★',cx,top);
- ctx.shadowBlur=0;
- // tree trunk
- ctx.fillStyle='#bd729e';
- ctx.fillRect(cx-9,cy+5,18,42);
- angle+=drag?0:.003;
- requestAnimationFrame(draw);
+
+// 50,000 个树粒子：70% 螺旋灯带
+// 30% 随机填充
+function generateTree(){
+ const pts=[];
+ const spiral=Math.floor(TREE_POINTS*.7);
+
+ for(let i=0;i<TREE_POINTS;i++){
+  let x,y,z,c;
+
+  if(i<spiral){
+   const u=Math.random();
+   const h=u**1.6;
+   y=TREE_HEIGHT*h+.2;
+
+   let r=(1-h)**1.1*3.2;
+   r*=1+.65*Math.max(0,
+    Math.sin((h*5.8+.15)*TAU));
+
+   const a=u*9*TAU+rand(-.22,.22);
+   r*=rand(.85,1.08);
+
+   x=Math.cos(a)*r;
+   z=Math.sin(a)*r;
+
+   const boost=Math.max(.15,1-Math.abs(h-.55)*1.5);
+
+   c=color(
+    rand(220,255),
+    100+70*boost,
+    rand(180,245)
+   );
+  }else{
+   const h=Math.random()**1.9;
+   y=TREE_HEIGHT*h+.2+rand(-.08,.08);
+
+   let r=(1-h)**1.1*4.3;
+   r*=1+.65*Math.max(0,
+    Math.sin((h*5.8+.15)*TAU));
+
+   r*=Math.sqrt(Math.random());
+   const a=Math.random()*TAU;
+
+   x=Math.cos(a)*r+rand(-.08,.08);
+   z=Math.sin(a)*r+rand(-.08,.08);
+
+   c=color(rand(185,245),rand(75,155),rand(155,220));
+  }
+
+  pts.push({x,y,z,c,s:rand(.65,1.35)});
+ }
+ return pts;
 }
-c.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});
-addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{
- if(drag){angle+=(e.clientX-lastX)*.009;lastX=e.clientX}
+
+// 地面粉红色光环
+function generateGround(){
+ const pts=[];
+ const rings=[4.6,6,7.4,8.8,10.2,11.4];
+
+ for(let i=0;i<GROUND_POINTS;i++){
+  const r=rand(-.3,.3)+rings[
+   Math.floor(Math.random()*rings.length)
+  ];
+  const a=Math.random()*TAU;
+
+  pts.push({
+   x:Math.cos(a)*r,
+   y:-.25,
+   z:Math.sin(a)*r,
+   c:color(rand(220,255),rand(100,190),rand(190,255)),
+   s:rand(.6,1.25)
+  });
+ }
+ return pts;
+}
+
+// 空中星点
+function generateStars(){
+ const pts=[];
+
+ for(let i=0;i<STAR_POINTS;i++){
+  pts.push({
+   x:rand(-18,18),
+   y:rand(3,18),
+   z:rand(-18,18),
+   c:color(255,rand(160,220),255),
+   s:rand(.5,1.2),
+   phase:rand(0,TAU)
+  });
+ }
+ return pts;
+}
+
+// 3D 爱心粒子
+function generateHeart(){
+ const pts=[];
+ let attempts=0;
+
+ while(pts.length<HEART_POINTS && attempts<HEART_POINTS*200){
+  attempts++;
+
+  const x=rand(-1.3,1.3);
+  const y=rand(-1.4,1.4);
+
+  const f=(x*x+y*y-1)**3-x*x*y*y*y;
+  if(f>0)continue;
+
+  const factor=Math.max(.35,1.15-.5*Math.hypot(x,y));
+
+  pts.push({
+   x:x*.72,
+   y:TREE_HEIGHT+.05+(y+1)*.45,
+   z:rand(-.18,.18),
+   c:color(255,70+75*factor,175+80*factor),
+   s:rand(.75,1.3)
+  });
+ }
+ return pts;
+}
+
+const tree=generateTree();
+const ground=generateGround();
+const stars=generateStars();
+const heart=generateHeart();
+const all=[...tree,...ground,...stars,...heart];
+
+// 10 片前景大雪花
+function makeSnow(initial=false){
+ return {
+  x:rand(0,W),
+  y:initial?rand(0,H):rand(-80,-10),
+  r:rand(7,13),
+  speed:rand(30,45),
+  drift:rand(-12,12),
+  phase:rand(0,TAU)
+ };
+}
+const snow=Array.from({length:SNOW_POINTS},()=>makeSnow(true));
+
+// 3D 相机投影
+function project(p,cosA,sinA,cx,cy,scale,time){
+ const xz=p.x*cosA-p.z*sinA;
+ const zz=p.x*sinA+p.z*cosA;
+
+ const cp=Math.cos(PITCH);
+ const sp=Math.sin(PITCH);
+
+ const yp=p.y*cp-zz*sp-CAM_HEIGHT;
+ const zp=p.y*sp+zz*cp+CAM_DIST;
+
+ if(zp<=.1)return null;
+
+ const f=scale/zp;
+ const pulse=p.phase===undefined?1:
+  .78+.22*Math.sin(time*.002+p.phase);
+
+ return {
+  x:cx+xz*f,
+  y:cy-yp*f,
+  depth:zp,
+  size:Math.max(.55,p.s*(3.6-zp*.13)*pulse),
+  c:p.c
+ };
+}
+
+// 六角雪花
+function drawSnowflake(f){
+ ctx.save();
+ ctx.translate(f.x,f.y);
+ ctx.rotate(Math.sin(f.phase)*.18);
+ ctx.strokeStyle="rgba(255,220,245,.9)";
+ ctx.lineWidth=1.5;
+ ctx.shadowColor="#ff9cda";
+ ctx.shadowBlur=12;
+
+ for(let i=0;i<6;i++){
+  ctx.rotate(Math.PI/3);
+  ctx.beginPath();
+  ctx.moveTo(0,-f.r);
+  ctx.lineTo(0,f.r);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(0,-f.r*.65);
+  ctx.lineTo(-f.r*.22,-f.r*.42);
+  ctx.moveTo(0,-f.r*.65);
+  ctx.lineTo(f.r*.22,-f.r*.42);
+  ctx.stroke();
+ }
+ ctx.restore();
+}
+
+const buffer=[];
+
+function animate(time){
+ if(time-lastTime<33){
+  requestAnimationFrame(animate);
+  return;
+ }
+
+ const dt=Math.min(.04,(time-(lastTime||time))/1000);
+ lastTime=time;
+
+ ctx.fillStyle="#08040c";
+ ctx.fillRect(0,0,W,H);
+
+ const glow=ctx.createRadialGradient(
+  W/2,H*.55,10,W/2,H*.55,Math.min(W,H)*.72
+ );
+ glow.addColorStop(0,"rgba(160,25,110,.3)");
+ glow.addColorStop(1,"rgba(5,2,10,0)");
+
+ ctx.fillStyle=glow;
+ ctx.fillRect(0,0,W,H);
+
+ const cx=W/2;
+ const cy=H*.62;
+ const scale=Math.min(H*.63,W*.78);
+
+ const ca=Math.cos(angle);
+ const sa=Math.sin(angle);
+
+ // 星点闪烁
+ for(const s of stars){
+  const alpha=.35+.45*(.5+.5*Math.sin(time*.0015+s.phase));
+  ctx.globalAlpha=alpha;
+  ctx.fillStyle=s.c;
+  ctx.fillRect((s.x/36+.5)*W,H*(1-s.y/22),s.s,s.s);
+ }
+ ctx.globalAlpha=1;
+
+ // 所有粒子进行 3D 投影
+ buffer.length=0;
+
+ for(const p of all){
+  const q=project(p,ca,sa,cx,cy,scale,time);
+  if(q && q.x>-5 && q.x<W+5 && q.y>-5 && q.y<H+5){
+   buffer.push(q);
+  }
+ }
+
+ // 深度排序
+ buffer.sort((a,b)=>b.depth-a.depth);
+
+ // 绘制 3D 粒子
+ for(const p of buffer){
+  ctx.fillStyle=p.c;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,TAU);
+  ctx.fill();
+ }
+
+ // 树顶星星
+ const starY=cy-
+  (TREE_HEIGHT*Math.cos(PITCH)-CAM_HEIGHT)*
+  (scale/(TREE_HEIGHT*Math.sin(PITCH)+CAM_DIST));
+
+ ctx.save();
+ ctx.translate(cx,starY-9);
+ ctx.shadowColor="#ff9cdb";
+ ctx.shadowBlur=24;
+ ctx.fillStyle="#fff0fa";
+ ctx.font="32px Georgia";
+ ctx.textAlign="center";
+ ctx.fillText("✦",0,0);
+ ctx.restore();
+
+ // 雪花移动
+ for(const f of snow){
+  f.y+=f.speed*dt;
+  f.x+=(f.drift+Math.sin(time*.0008+f.phase)*8)*dt;
+  f.phase+=dt*.5;
+
+  if(f.y>H+35)Object.assign(f,makeSnow());
+  drawSnowflake(f);
+ }
+
+ if(!dragging)angle+=.0045*(dt*60);
+
+ requestAnimationFrame(animate);
+}
+
+// 鼠标和手机触摸旋转
+canvas.addEventListener("pointerdown",e=>{
+ dragging=true;
+ lastX=e.clientX;
+ canvas.setPointerCapture(e.pointerId);
 });
-draw();
+
+canvas.addEventListener("pointermove",e=>{
+ if(!dragging)return;
+ angle+=(e.clientX-lastX)*.008;
+ lastX=e.clientX;
+});
+
+canvas.addEventListener("pointerup",()=>dragging=false);
+canvas.addEventListener("pointercancel",()=>dragging=false);
+
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>
+
 </script>
 </body>
 </html>
