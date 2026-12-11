@@ -9,26 +9,26 @@
 :root{--love-line-top:calc(18% + 7.0em)}
 #loveLine{position:fixed;left:6.5%;top:var(--love-line-top);width:min(46vw,650px);z-index:2;pointer-events:none;color:#ffe5f1;font:clamp(13px,1.35vw,18px)/1.95 'Microsoft YaHei',sans-serif;text-shadow:0 0 10px #f06ab5,0 0 22px rgba(255,90,177,.5);letter-spacing:.045em}
 #loveLine .char{display:inline-block;opacity:0;transform:translateY(18px) scale(.82) rotateX(35deg);filter:blur(8px);transition:none}
- #loveLine.reveal .char:not(.final){animation:letterBloom .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*.075s)}
- #loveLine .char.final{animation-duration:1.35s}
-#loveLine .char.final{color:#ff9dcc;font-weight:700;text-shadow:0 0 9px #ff8fc9,0 0 22px #ff4fa8,0 0 38px #d65cff}#loveLine.reveal-final .char.final{animation:letterBloom 1.2s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 2s ease-in-out 1.3s infinite}
- #loveLine.reveal-final .char.final{animation:letterBloom 1.2s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 2s ease-in-out 1.3s infinite}
-#intro{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(25,8,35,.97),rgba(3,3,11,1));color:#ffe4f1;text-align:center;transition:opacity 1.4s ease,visibility 1.4s ease}#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-card{padding:30px 26px;max-width:90vw}#startSurprise{margin-top:30px;padding:13px 28px;border:1px solid rgba(255,170,220,.8);border-radius:999px;background:linear-gradient(135deg,rgba(255,105,180,.28),rgba(150,80,255,.22));color:#fff0f8;font:15px system-ui;letter-spacing:.16em;box-shadow:0 0 18px #ff6db5;cursor:pointer;animation:buttonPulse 1.8s ease-in-out infinite alternate}#startSurprise:active{transform:scale(.96)}#meteorLayer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;opacity:0}#meteorLayer.active{opacity:1}.meteor{position:absolute;top:-15%;left:var(--x);width:2px;height:var(--len);background:linear-gradient(to bottom,transparent,#fff,#ffc1e6,transparent);filter:drop-shadow(0 0 7px #ff9ed0);transform:rotate(42deg);animation:meteorFall var(--dur) ease-in var(--delay) both}.meteor:after{content:'';position:absolute;bottom:0;left:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #ffb5dd}.mini-tree{position:fixed;z-index:1;bottom:7%;width:clamp(55px,9vw,115px);height:clamp(95px,17vw,190px);opacity:0;pointer-events:none;filter:drop-shadow(0 0 15px rgba(75,255,190,.3));transition:opacity 2s ease}.mini-tree.left{left:3%}.mini-tree.right{right:3%;transform:scale(.78);transform-origin:bottom}.mini-tree:before{content:'✦';position:absolute;top:-18px;left:42%;color:#ffe5a1;font-size:20px;text-shadow:0 0 15px #fff}.mini-tree:after{content:'';position:absolute;inset:12px 0 0;background:linear-gradient(135deg,transparent 34%,rgba(25,190,130,.95) 35% 65%,transparent 66%) 50% 0/100% 34% no-repeat,linear-gradient(135deg,transparent 34%,rgba(20,155,110,.95) 35% 65%,transparent 66%) 50% 28%/100% 38% no-repeat,linear-gradient(135deg,transparent 34%,rgba(15,125,95,.95) 35% 65%,transparent 66%) 50% 60%/100% 40% no-repeat}body.tree-ready .mini-tree{opacity:.72}@keyframes buttonPulse{to{box-shadow:0 0 30px #ff6db5,0 0 55px rgba(190,90,255,.5)}}@keyframes meteorFall{0%{transform:translate3d(0,0,0) rotate(42deg);opacity:0}8%{opacity:1}100%{transform:translate3d(-55vw,125vh,0) rotate(42deg);opacity:0}}
-#intro div{font:clamp(22px,4vw,46px) Georgia,serif;letter-spacing:.12em;text-shadow:0 0 18px #ff8bc8,0 0 45px #ff4fa8;animation:introPulse 1.5s ease-in-out infinite alternate}
+ #loveLine.reveal .char:not(.final){animation:letterBloom 1.7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*.16s)}
+ #loveLine .char.final{animation-duration:2.4s}
+#loveLine .char.final{color:#ff9dcc;font-weight:700;text-shadow:0 0 9px #ff8fc9,0 0 22px #ff4fa8,0 0 38px #d65cff}#loveLine.reveal-final .char.final{animation:letterBloom 2.3s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 4s ease-in-out 2.3s infinite}
+ #loveLine.reveal-final .char.final{animation:letterBloom 2.3s cubic-bezier(.16,1,.3,1) forwards,finalLoveGlow 4s ease-in-out 2.3s infinite}
+#intro{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(25,8,35,.97),rgba(3,3,11,1));color:#ffe4f1;text-align:center;transition:opacity 2.7s ease,visibility 2.7s ease}#intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intro-card{padding:30px 26px;max-width:90vw}#startSurprise{margin-top:30px;padding:13px 28px;border:1px solid rgba(255,170,220,.8);border-radius:999px;background:linear-gradient(135deg,rgba(255,105,180,.28),rgba(150,80,255,.22));color:#fff0f8;font:15px system-ui;letter-spacing:.16em;box-shadow:0 0 18px #ff6db5;cursor:pointer;animation:buttonPulse 3.6s ease-in-out infinite alternate}#startSurprise:active{transform:scale(.96)}#meteorLayer{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none;opacity:0}#meteorLayer.active{opacity:1}.meteor{position:absolute;top:-15%;left:var(--x);width:2px;height:var(--len);background:linear-gradient(to bottom,transparent,#fff,#ffc1e6,transparent);filter:drop-shadow(0 0 7px #ff9ed0);transform:rotate(42deg);animation:meteorFall var(--dur) ease-in var(--delay) both}.meteor:after{content:'';position:absolute;bottom:0;left:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px 4px #ffb5dd}.mini-tree{position:fixed;z-index:1;bottom:7%;width:clamp(55px,9vw,115px);height:clamp(95px,17vw,190px);opacity:0;pointer-events:none;filter:drop-shadow(0 0 15px rgba(75,255,190,.3));transition:opacity 2s ease}.mini-tree.left{left:3%}.mini-tree.right{right:3%;transform:scale(.78);transform-origin:bottom}.mini-tree:before{content:'✦';position:absolute;top:-18px;left:42%;color:#ffe5a1;font-size:20px;text-shadow:0 0 15px #fff}.mini-tree:after{content:'';position:absolute;inset:12px 0 0;background:linear-gradient(135deg,transparent 34%,rgba(25,190,130,.95) 35% 65%,transparent 66%) 50% 0/100% 34% no-repeat,linear-gradient(135deg,transparent 34%,rgba(20,155,110,.95) 35% 65%,transparent 66%) 50% 28%/100% 38% no-repeat,linear-gradient(135deg,transparent 34%,rgba(15,125,95,.95) 35% 65%,transparent 66%) 50% 60%/100% 40% no-repeat}body.tree-ready .mini-tree{opacity:.72}@keyframes buttonPulse{to{box-shadow:0 0 30px #ff6db5,0 0 55px rgba(190,90,255,.5)}}@keyframes meteorFall{0%{transform:translate3d(0,0,0) rotate(42deg);opacity:0}8%{opacity:1}100%{transform:translate3d(-55vw,125vh,0) rotate(42deg);opacity:0}}
+#intro div{font:clamp(22px,4vw,46px) Georgia,serif;letter-spacing:.12em;text-shadow:0 0 18px #ff8bc8,0 0 45px #ff4fa8;animation:introPulse 3.2s ease-in-out infinite alternate}
 #intro small{display:block;margin-top:14px;font:12px system-ui;letter-spacing:.18em;color:#f3cce0}
 @keyframes buttonPulse{to{box-shadow:0 0 30px #ff6db5,0 0 55px rgba(190,90,255,.5)}}@keyframes meteorFall{0%{transform:translate3d(0,0,0) rotate(42deg);opacity:0}8%{opacity:1}100%{transform:translate3d(-55vw,125vh,0) rotate(42deg);opacity:0}}@keyframes finalLoveGlow{0%,100%{color:#ffb3d8;text-shadow:0 0 10px #ff8fc9,0 0 25px #ff4fa8,0 0 42px #d65cff;transform:scale(1)}50%{color:#fff0fa;text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 58px #ff39b5,0 0 78px #b85cff;transform:scale(1.12)}}@keyframes letterBloom{0%{opacity:0;transform:translateY(18px) scale(.82) rotateX(35deg);filter:blur(8px)}55%{opacity:1;filter:blur(0);text-shadow:0 0 22px #ff9dcc,0 0 35px #ff6db5}100%{opacity:1;transform:translateY(0) scale(1) rotateX(0);filter:blur(0)}}
  @keyframes finalLoveGlow{0%,100%{color:#ffb3d8;text-shadow:0 0 10px #ff8fc9,0 0 25px #ff4fa8,0 0 42px #d65cff;transform:translateY(0) scale(1)}50%{color:#fff0fa;text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 58px #ff39b5,0 0 78px #b85cff;transform:translateY(-2px) scale(1.12)}}
-@media(max-width:700px){:root{--love-line-top:calc(9% + 5.7em)}#title{left:5%;top:9%;font-size:clamp(20px,6vw,32px)}#loveLine{left:5%;top:var(--love-line-top);width:90vw;font-size:clamp(12px,3.2vw,15px);line-height:1.75;text-shadow:0 1px 5px #03030b,0 0 12px #f06ab5}#loveLine.reveal .char:not(.final){animation-delay:calc(var(--i)*.045s)}}
+@media(max-width:700px){:root{--love-line-top:calc(9% + 5.7em)}#title{left:5%;top:9%;font-size:clamp(20px,6vw,32px)}#loveLine{left:5%;top:var(--love-line-top);width:90vw;font-size:clamp(12px,3.2vw,15px);line-height:1.75;text-shadow:0 1px 5px #03030b,0 0 12px #f06ab5}#loveLine.reveal .char:not(.final){animation-delay:calc(var(--i)*.12s)}}
 .float-heart{position:fixed;z-index:1;bottom:-8vh;left:var(--x);font-size:var(--s);color:#ff8fc9;text-shadow:0 0 12px #ff4fa8;pointer-events:none;animation:heartRise var(--d) linear var(--delay) infinite;opacity:0}@keyframes titleReveal{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes titleGlow{from{text-shadow:0 0 8px #ffc6e8,0 0 22px #f06ab5}to{text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 52px #d65cff}}@keyframes softReveal{to{opacity:.95}}@keyframes introFade{0%{opacity:1;visibility:visible}82%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes introPulse{to{transform:scale(1.05);text-shadow:0 0 28px #ff9ccc,0 0 48px #e94da7}}@keyframes heartRise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:.75}80%{opacity:.55}100%{transform:translate3d(var(--drift),-115vh,0) rotate(25deg) scale(1.2);opacity:0}}#hint{position:fixed;left:0;right:0;bottom:12px;text-align:center;font:12px system-ui;color:rgba(210,220,255,.55);pointer-events:none}#status{position:fixed;right:12px;top:10px;font:11px system-ui;color:#9aa5c7;opacity:.5;pointer-events:none}#error{position:fixed;inset:0;display:none;place-items:center;padding:28px;text-align:center;background:#070510;color:#ffd9ed;font:16px/1.6 system-ui;z-index:5}
 
-#audioPanel{position:fixed;z-index:6;right:14px;bottom:42px;width:min(310px,calc(100vw - 28px));padding:13px 14px;border:1px solid rgba(255,190,225,.32);border-radius:16px;background:rgba(12,8,23,.78);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.35);font:12px/1.5 system-ui,sans-serif;color:#ffe8f4}#audioPanel .audioTitle{font:14px Georgia,serif;color:#ffd1e8;margin-bottom:8px}#audioPanel .audioRow{display:flex;align-items:center;gap:8px;margin-top:8px}#audioPanel button,#audioPanel label.fileButton{border:1px solid rgba(255,180,220,.42);border-radius:999px;background:rgba(255,130,190,.14);color:#ffe8f4;padding:7px 11px;font:12px system-ui;cursor:pointer}#audioPanel button:hover,#audioPanel label.fileButton:hover{background:rgba(255,130,190,.28)}#audioPanel input[type=range]{width:100%;accent-color:#ff8fc9}#audioPanel input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,225,.25);border-radius:8px;padding:7px;color:#fff;width:100%}#audioPanel .muted{color:rgba(255,232,244,.65);font-size:10px}#audioPanel input[type=file]{display:none}@media(max-width:520px){#audioPanel{right:10px;bottom:42px;width:min(290px,calc(100vw - 20px));padding:10px 12px}#hint{bottom:8px;font-size:10px}}
+#audioPanel{position:fixed;z-index:6;right:14px;bottom:42px;width:min(310px,calc(100vw - 28px));padding:13px 14px;border:1px solid rgba(255,190,225,.32);border-radius:16px;background:rgba(12,8,23,.78);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.35);font:12px/1.5 system-ui,sans-serif;color:#ffe8f4}#audioPanel .audioTitle{font:14px Georgia,serif;color:#ffd1e8;margin-bottom:8px}#audioPanel .audioRow{display:flex;align-items:center;gap:8px;margin-top:8px}#audioPanel button,#audioPanel label.fileButton{border:1px solid rgba(255,180,220,.42);border-radius:999px;background:rgba(255,130,190,.14);color:#ffe8f4;padding:7px 11px;font:12px system-ui;cursor:pointer}#audioPanel button:hover,#audioPanel label.fileButton:hover{background:rgba(255,130,190,.28)}#audioPanel input[type=range]{width:100%;accent-color:#ff8fc9}#audioPanel input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,225,.25);border-radius:8px;padding:7px;color:#fff;width:100%}#audioPanel .muted{color:rgba(255,232,244,.65);font-size:10px}#audioPanel input[type=file]{display:none}@media(max-width:700px){#audioPanel{display:none!important}}
+@media(max-width:520px){#hint{bottom:8px;font-size:10px}}
 </style></head><body>
 <script>
 (()=> {
   const el = document.getElementById('loveLine');
   if (!el) return;
-  const message = '这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我，<br>
-   我爱你小宝宝';
+  const message = '这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我\n我爱你小宝宝';
   const frag = document.createDocumentFragment();
   [...message].forEach((ch, i) => {
     const span = document.createElement('span');
@@ -45,7 +45,7 @@
 <div class="mini-tree left" aria-hidden="true"></div><div class="mini-tree right" aria-hidden="true"></div>
 <div id="intro"><div class="intro-card"><div>Merry Christmas</div><small>一份只属于我们两个人的圣诞惊喜</small><button id="startSurprise" type="button">✦ 开启圣诞惊喜 ✦</button></div></div>
 <div id="title">Merry Christmas
-我最爱的爱人</div><div id="loveLine" aria-label="这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我，我爱你小宝宝"></div><div class="float-heart" style="--x:12%;--s:18px;--d:12s;--delay:0s;--drift:30px">♥</div><div class="float-heart" style="--x:28%;--s:13px;--d:15s;--delay:3s;--drift:-25px">♥</div><div class="float-heart" style="--x:72%;--s:20px;--d:13s;--delay:1s;--drift:22px">♥</div><div class="float-heart" style="--x:88%;--s:15px;--d:16s;--delay:5s;--drift:-32px">♥</div><div id="hint">拖动旋转 · 滚轮 / 双指缩放 · 空格暂停旋转 · F 重置视角 · H 隐藏提示</div><div id="status">WebGL2 · initializing</div><div id="error"></div>
+我最爱的爱人</div><div id="loveLine" aria-label="这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我\n我爱你小宝宝"></div><div class="float-heart" style="--x:12%;--s:18px;--d:18s;--delay:0s;--drift:30px">♥</div><div class="float-heart" style="--x:28%;--s:13px;--d:22s;--delay:3s;--drift:-25px">♥</div><div class="float-heart" style="--x:72%;--s:20px;--d:20s;--delay:1s;--drift:22px">♥</div><div class="float-heart" style="--x:88%;--s:15px;--d:24s;--delay:5s;--drift:-32px">♥</div><div id="hint">拖动旋转 · 滚轮 / 双指缩放 · 空格暂停旋转 · F 重置视角 · H 隐藏提示</div><div id="status">WebGL2 · initializing</div><div id="error"></div>
 <!-- MUSIC: Upload your song into the GitHub repository (for example music/song.mp3), then enter music/song.mp3 in the path box below. You may also select a local audio file for a preview on your own device. -->
 <div id="audioPanel">
   <div class="audioTitle">♫ Our Christmas Song</div>
@@ -110,7 +110,7 @@ precision highp float;uniform mat4 u_view,u_proj;uniform float u_time,u_px,u_for
 const FS_SPARK=`#version 300 es
 precision highp float;in vec3 v_col;out vec4 f_color;void main(){vec2 q=gl_PointCoord*2.-1.;float r2=dot(q,q);if(r2>1.)discard;float ax=abs(q.x),ay=abs(q.y);float sx=exp(-ax*ax*90.)*exp(-ay*ay*1.6),sy=exp(-ay*ay*90.)*exp(-ax*ax*1.6);float u1=(q.x+q.y)*.7071,v1=(q.x-q.y)*.7071;float d1=exp(-u1*u1*190.)*exp(-v1*v1*3.4),d2=exp(-v1*v1*190.)*exp(-u1*u1*3.4),core=.80*exp(-r2*30.)+.22*exp(-r2*5.);float a=(sx+sy)*.62+(d1+d2)*.13+core;f_color=vec4(v_col*a,1.);}`;
 const VS_SNOW=`#version 300 es
-precision highp float;uniform mat4 u_view,u_proj;uniform float u_time,u_px,u_gain,u_ground;in vec3 in_base;in vec2 in_rand;in float in_size;out vec3 v_col;void main(){float speed=mix(.42,1.05,in_rand.x),top=in_base.y,fall=max(.30,(top-u_ground)/speed),land=1.80+2.60*in_rand.y,cycle=fall+land,tt=mod(u_time+in_rand.x*43.7+in_rand.y*19.3,cycle),f=clamp(tt/fall,0.,1.);float sw=.26*(.25+.75*f),ang=in_rand.x*6.2831853+in_rand.y*7.+f*4.8;vec3 p;p.x=in_base.x+cos(ang)*sw;p.z=in_base.z+sin(ang*1.29+in_rand.y*6.2831853)*sw;p.y=mix(top,u_ground+.010+.075*in_rand.y*in_rand.y,f);float live=tt-fall,a=1.-smoothstep(land*.70,land,live),landed=step(.9999,f),tw=.82+.30*sin(u_time*3.1+in_rand.x*31.);vec4 vp=u_view*vec4(p,1.);gl_Position=u_proj*vp;float att=2.5/max(1.,-vp.z);gl_PointSize=clamp(in_size*u_px*att*(1.+.25*landed),1.,14.);float depth=clamp((-vp.z-3.)/5.,0.,1.);vec3 haze=mix(vec3(1.),vec3(.62,.68,.94),depth*.50);float fade=(1.-.55*depth)*clamp(1.15-.09*max(0.,-vp.z-5.),.45,1.15);vec3 col=mix(vec3(.94,.97,1.),vec3(.70,.83,1.),in_rand.y);v_col=col*haze*(u_gain*.85*tw*a*fade*(1.+.40*landed));}`;
+precision highp float;uniform mat4 u_view,u_proj;uniform float u_time,u_px,u_gain,u_ground;in vec3 in_base;in vec2 in_rand;in float in_size;out vec3 v_col;void main(){float speed=mix(.30,.72,in_rand.x),top=in_base.y,fall=max(.30,(top-u_ground)/speed),land=1.80+2.60*in_rand.y,cycle=fall+land,tt=mod(u_time+in_rand.x*43.7+in_rand.y*19.3,cycle),f=clamp(tt/fall,0.,1.);float sw=.26*(.25+.75*f),ang=in_rand.x*6.2831853+in_rand.y*7.+f*4.8;vec3 p;p.x=in_base.x+cos(ang)*sw;p.z=in_base.z+sin(ang*1.29+in_rand.y*6.2831853)*sw;p.y=mix(top,u_ground+.010+.075*in_rand.y*in_rand.y,f);float live=tt-fall,a=1.-smoothstep(land*.70,land,live),landed=step(.9999,f),tw=.82+.30*sin(u_time*3.1+in_rand.x*31.);vec4 vp=u_view*vec4(p,1.);gl_Position=u_proj*vp;float att=2.5/max(1.,-vp.z);gl_PointSize=clamp(in_size*u_px*att*(1.+.25*landed),1.,14.);float depth=clamp((-vp.z-3.)/5.,0.,1.);vec3 haze=mix(vec3(1.),vec3(.62,.68,.94),depth*.50);float fade=(1.-.55*depth)*clamp(1.15-.09*max(0.,-vp.z-5.),.45,1.15);vec3 col=mix(vec3(.94,.97,1.),vec3(.70,.83,1.),in_rand.y);v_col=col*haze*(u_gain*.85*tw*a*fade*(1.+.40*landed));}`;
 const FS_SNOW=FS_POINT;
 const VS_FULL=`#version 300 es
 precision highp float;in vec2 in_pos;out vec2 v_uv;void main(){v_uv=in_pos*.5+.5;gl_Position=vec4(in_pos,0.,1.);}`;
@@ -147,7 +147,7 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);uniforms(pt,{u_view:view,u_proj:
 let prev=scene;for(let i=0;i<levels.length;i++){let L=levels[i],a=L.a,b=L.b;gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.viewport(0,0,a.w,a.h);gl.useProgram(bright.p);bindTex(bright,'u_src',prev.tex,0);gl.uniform1f(bright.u('u_thresh'),i===0?.62:0);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.viewport(0,0,b.w,b.h);gl.useProgram(blur.p);bindTex(blur,'u_src',a.tex,0);gl.uniform2f(blur.u('u_dir'),1/a.w,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.useProgram(blur.p);bindTex(blur,'u_src',b.tex,0);gl.uniform2f(blur.u('u_dir'),0,1/a.h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);prev=a}
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.useProgram(comp.p);bindTex(comp,'u_scene',scene.tex,0);for(let i=0;i<4;i++)bindTex(comp,'u_b'+(i+1),levels[i].a.tex,i+1);gl.uniform2f(comp.u('u_res'),w,h);gl.uniform1f(comp.u('u_expo'),1);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null)}
 function resize(){let dpr=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;setupTargets(w,h)}}
-function frame(ms){let now=ms*.001,dt=last?Math.min(.05,now-last):0;last=now;if(spin)az+=dt*.10;time+=dt;form=sceneActivated?Math.max(0,Math.min(1,(time-activationTime-2.0)/6.2)):0;render(time);requestAnimationFrame(frame)}
+function frame(ms){let now=ms*.001,dt=last?Math.min(.05,now-last):0;last=now;if(spin)az+=dt*.045;time+=dt;form=sceneActivated?Math.max(0,Math.min(1,(time-activationTime-4.0)/13.5)):0;render(time);requestAnimationFrame(frame)}
 canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY}else if(pointers.size===2){let a=[...pointers.values()];pinchStart=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);baseDist=dist}});
 canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1&&drag){az-=(e.clientX-lastX)*.006;el=Math.max(-.55,Math.min(1.10,el+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY}else if(pointers.size===2){let a=[...pointers.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinchStart>0)dist=Math.max(2.4,Math.min(12,baseDist*pinchStart/d))}});
 function endPointer(e){pointers.delete(e.pointerId);drag=false;if(pointers.size===1){let p=[...pointers.values()][0];lastX=p[0];lastY=p[1];drag=true}}canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(2.4,Math.min(12,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
@@ -195,7 +195,7 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
 
 <script>
 (()=>{
-  // 前半段文字先逐字出现；最后一句「我爱你小宝宝」稍后再以粉色发光效果出现。
+  // 前半段文字逐字慢慢出现；字符串中的 \n 会换行；最后一句稍后以粉色发光效果出现。
   const firstMessage='这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我';
   const finalMessage='我爱你小宝宝';
   const line=document.getElementById('loveLine');
@@ -205,13 +205,23 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
   const title=document.getElementById('title');
   const frag=document.createDocumentFragment();
   [...firstMessage].forEach((ch,i)=>{
+    if(ch==='\n'){
+      frag.appendChild(document.createElement('br'));
+      return;
+    }
     const span=document.createElement('span');
     span.className='char';
     span.style.setProperty('--i',i);
     span.textContent=ch===' '?'\u00a0':ch;
     frag.appendChild(span);
   });
+  // The final love phrase starts on its own line, directly below 陪着我.
+  frag.appendChild(document.createElement('br'));
   [...finalMessage].forEach((ch,i)=>{
+    if(ch==='\n'){
+      frag.appendChild(document.createElement('br'));
+      return;
+    }
     const span=document.createElement('span');
     span.className='char final';
     span.style.setProperty('--i',i);
@@ -234,27 +244,27 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
       m.className='meteor';
       m.style.setProperty('--x',(8+Math.random()*105)+'%');
       m.style.setProperty('--len',(65+Math.random()*145)+'px');
-      m.style.setProperty('--dur',(1.15+Math.random()*1.35)+'s');
-      m.style.setProperty('--delay',(Math.random()*2.1)+'s');
+      m.style.setProperty('--dur',(3.2+Math.random()*2.0)+'s');
+      m.style.setProperty('--delay',(Math.random()*3.8)+'s');
       meteorLayer.appendChild(m);
     }
 
     window.dispatchEvent(new Event('christmas-surprise-start'));
-    setTimeout(()=>document.body.classList.add('tree-ready'),4200);
+    setTimeout(()=>document.body.classList.add('tree-ready'),8200);
     setTimeout(()=>{
       meteorLayer.classList.remove('active');
       meteorLayer.innerHTML='';
-    },4700);
+    },8800);
 
     // Title first, then the long message character by character, then the pink love phrase.
-    setTimeout(()=>{title.style.animation='titleReveal 2.8s ease forwards,titleGlow 3.5s ease-in-out 2.8s infinite alternate';},8500);
+    setTimeout(()=>{title.style.animation='titleReveal 5.5s ease forwards,titleGlow 6.5s ease-in-out 5.5s infinite alternate';},13500);
     setTimeout(()=>{
       line.classList.add('reveal');
       const isMobile=window.matchMedia('(max-width:700px)').matches;
-      const charInterval=isMobile?45:75;
-      const firstPartDuration=firstMessage.length*charInterval+1100;
+      const charInterval=isMobile?120:160;
+      const firstPartDuration=firstMessage.length*charInterval+2200;
       setTimeout(()=>line.classList.add('reveal-final'),firstPartDuration);
-    },10300);
+    },16500);
   });
 })();
 </script>
