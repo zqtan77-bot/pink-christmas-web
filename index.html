@@ -1,389 +1,154 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Merry Christmas, My Love 💗</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Merry Christmas 我最爱的爱人</title>
 <style>
-*{box-sizing:border-box}
-html,body{
- margin:0;width:100%;height:100%;
- overflow:hidden;background:#050308;
-}
-body{font-family:Georgia,serif;color:#ffe4f4}
-canvas{
- display:block;width:100%;height:100%;
- touch-action:none;
-}
-.heading{
- position:fixed;top:25px;left:10px;right:10px;
- text-align:center;pointer-events:none;
- text-shadow:0 0 12px #ff65c8,0 0 28px #f0009b;
-}
-h1{
- margin:0;color:#ffd2ed;
- font-size:clamp(25px,5vw,48px);
- font-weight:400;
-}
-.subtitle{margin-top:9px;color:#ffc0e5}
-.hint{
- position:fixed;bottom:18px;width:100%;
- text-align:center;color:#f5b6dc;
- font:12px system-ui;pointer-events:none;
-}
-</style>
-</head>
-<body>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03030b;color:#fff;font-family:Georgia,'Microsoft YaHei',serif}canvas{display:block;width:100%;height:100%;touch-action:none}#title{position:fixed;left:7.2%;top:30%;z-index:2;pointer-events:none;color:#fffafd;font-size:clamp(18px,3.2vw,42px);line-height:1.55;text-shadow:0 0 8px #ffc6e8,0 0 22px #f06ab5;white-space:pre-line;opacity:0;animation:titleReveal 2.8s ease 2.2s forwards, titleGlow 3.5s ease-in-out 5s infinite alternate}#loveLine{position:fixed;left:7.2%;top:calc(30% + 5.3em);z-index:2;pointer-events:none;color:#ffd8eb;font:italic clamp(12px,1.45vw,18px)/1.7 Georgia,serif;text-shadow:0 0 12px #f06ab5;opacity:0;animation:softReveal 2s ease 4.4s forwards}#intro{position:fixed;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(15,9,28,.92),rgba(3,3,11,.98));color:#ffe4f1;text-align:center;pointer-events:none;animation:introFade 2.2s ease 1.1s forwards}#intro div{font:clamp(22px,4vw,42px) Georgia,serif;letter-spacing:.12em;text-shadow:0 0 18px #ff8bc8;animation:introPulse 1.5s ease-in-out infinite alternate}#intro small{display:block;margin-top:14px;font:12px system-ui;letter-spacing:.18em;color:#d8bdd0}.float-heart{position:fixed;z-index:1;bottom:-8vh;left:var(--x);font-size:var(--s);color:#ff8fc9;text-shadow:0 0 12px #ff4fa8;pointer-events:none;animation:heartRise var(--d) linear var(--delay) infinite;opacity:0}@keyframes titleReveal{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes titleGlow{from{text-shadow:0 0 8px #ffc6e8,0 0 22px #f06ab5}to{text-shadow:0 0 14px #fff,0 0 32px #ff4fa8,0 0 52px #d65cff}}@keyframes softReveal{to{opacity:.95}}@keyframes introFade{0%{opacity:1;visibility:visible}85%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes introPulse{to{transform:scale(1.05);text-shadow:0 0 28px #ff9ccc,0 0 48px #e94da7}}@keyframes heartRise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}12%{opacity:.75}80%{opacity:.55}100%{transform:translate3d(var(--drift),-115vh,0) rotate(25deg) scale(1.2);opacity:0}}#hint{position:fixed;left:0;right:0;bottom:12px;text-align:center;font:12px system-ui;color:rgba(210,220,255,.55);pointer-events:none}#status{position:fixed;right:12px;top:10px;font:11px system-ui;color:#9aa5c7;opacity:.5;pointer-events:none}#error{position:fixed;inset:0;display:none;place-items:center;padding:28px;text-align:center;background:#070510;color:#ffd9ed;font:16px/1.6 system-ui;z-index:5}
 
-<div class="heading">
-<h1>Merry Christmas, My Love 💗</h1>
-<div class="subtitle">You make my world sparkle ✨</div>
+#audioPanel{position:fixed;z-index:6;right:14px;bottom:42px;width:min(310px,calc(100vw - 28px));padding:13px 14px;border:1px solid rgba(255,190,225,.32);border-radius:16px;background:rgba(12,8,23,.78);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.35);font:12px/1.5 system-ui,sans-serif;color:#ffe8f4}#audioPanel .audioTitle{font:14px Georgia,serif;color:#ffd1e8;margin-bottom:8px}#audioPanel .audioRow{display:flex;align-items:center;gap:8px;margin-top:8px}#audioPanel button,#audioPanel label.fileButton{border:1px solid rgba(255,180,220,.42);border-radius:999px;background:rgba(255,130,190,.14);color:#ffe8f4;padding:7px 11px;font:12px system-ui;cursor:pointer}#audioPanel button:hover,#audioPanel label.fileButton:hover{background:rgba(255,130,190,.28)}#audioPanel input[type=range]{width:100%;accent-color:#ff8fc9}#audioPanel input[type=text]{min-width:0;flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,190,225,.25);border-radius:8px;padding:7px;color:#fff;width:100%}#audioPanel .muted{color:rgba(255,232,244,.65);font-size:10px}#audioPanel input[type=file]{display:none}@media(max-width:520px){#audioPanel{right:10px;bottom:42px;width:min(290px,calc(100vw - 20px));padding:10px 12px}#hint{bottom:8px;font-size:10px}}
+</style></head><body>
+<canvas id="gl"></canvas><div id="intro"><div>Merry Christmas<small>一份献给你的圣诞惊喜</small></div></div><div id="title">Merry Christmas
+我最爱的爱人</div><div id="loveLine">愿每一个圣诞节，都有你在我身边。 ♥</div><div class="float-heart" style="--x:12%;--s:18px;--d:12s;--delay:0s;--drift:30px">♥</div><div class="float-heart" style="--x:28%;--s:13px;--d:15s;--delay:3s;--drift:-25px">♥</div><div class="float-heart" style="--x:72%;--s:20px;--d:13s;--delay:1s;--drift:22px">♥</div><div class="float-heart" style="--x:88%;--s:15px;--d:16s;--delay:5s;--drift:-32px">♥</div><div id="hint">拖动旋转 · 滚轮 / 双指缩放 · 空格暂停旋转 · F 重置视角 · H 隐藏提示</div><div id="status">WebGL2 · initializing</div><div id="error"></div>
+<!-- MUSIC: Upload your song into the GitHub repository (for example music/song.mp3), then enter music/song.mp3 in the path box below. You may also select a local audio file for a preview on your own device. -->
+<div id="audioPanel">
+  <div class="audioTitle">♫ Our Christmas Song</div>
+  <div class="audioRow">
+    <button id="musicToggle" type="button">▶ 播放音乐</button>
+    <label class="fileButton" for="musicFile">选择音乐</label>
+    <input id="musicFile" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav">
+  </div>
+  <div class="audioRow"><span>音量</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.65"></div>
+  <div class="audioRow"><input id="musicPath" type="text" placeholder="GitHub 音乐路径，例如 music/song.mp3"><button id="loadMusicPath" type="button">载入</button></div>
+  <div class="muted" id="musicStatus">先选择音乐，或填入你上传到 GitHub 的音乐路径。网页需要点击播放才能开始有声音。</div>
+  <audio id="christmasAudio" loop preload="none"></audio>
 </div>
-
-<canvas id="scene"></canvas>
-<div class="hint">Touch & drag to rotate · Made with love 💗</div>
-
 <script>
-const TREE_POINTS=50000;
-const GROUND_POINTS=4000;
-const STAR_POINTS=1200;
-const HEART_POINTS=1000;
-const SNOW_POINTS=10;
-
-const TAU=Math.PI*2;
-const TREE_HEIGHT=12;
-const CAM_DIST=13;
-const CAM_HEIGHT=6;
-const PITCH=-0.25;
-
-const canvas=document.getElementById("scene");
-const ctx=canvas.getContext("2d");
-
-let W,H,DPR;
-let angle=0;
-let dragging=false;
-let lastX=0;
-let lastTime=0;
-
-const rand=(a,b)=>a+Math.random()*(b-a);
-
-function resize(){
- DPR=Math.min(devicePixelRatio||1,1.5);
- W=innerWidth;H=innerHeight;
- canvas.width=W*DPR;
- canvas.height=H*DPR;
- ctx.setTransform(DPR,0,0,DPR,0,0);
-}
-resize();
-addEventListener("resize",resize);
-
-function color(r,g,b){
- return `rgb(${r|0},${g|0},${b|0})`;
-}
-
-// 50,000 个树粒子：70% 螺旋灯带
-// 30% 随机填充
-function generateTree(){
- const pts=[];
- const spiral=Math.floor(TREE_POINTS*.7);
-
- for(let i=0;i<TREE_POINTS;i++){
-  let x,y,z,c;
-
-  if(i<spiral){
-   const u=Math.random();
-   const h=u**1.6;
-   y=TREE_HEIGHT*h+.2;
-
-   let r=(1-h)**1.1*3.2;
-   r*=1+.65*Math.max(0,
-    Math.sin((h*5.8+.15)*TAU));
-
-   const a=u*9*TAU+rand(-.22,.22);
-   r*=rand(.85,1.08);
-
-   x=Math.cos(a)*r;
-   z=Math.sin(a)*r;
-
-   const boost=Math.max(.15,1-Math.abs(h-.55)*1.5);
-
-   c=color(
-    rand(220,255),
-    100+70*boost,
-    rand(180,245)
-   );
-  }else{
-   const h=Math.random()**1.9;
-   y=TREE_HEIGHT*h+.2+rand(-.08,.08);
-
-   let r=(1-h)**1.1*4.3;
-   r*=1+.65*Math.max(0,
-    Math.sin((h*5.8+.15)*TAU));
-
-   r*=Math.sqrt(Math.random());
-   const a=Math.random()*TAU;
-
-   x=Math.cos(a)*r+rand(-.08,.08);
-   z=Math.sin(a)*r+rand(-.08,.08);
-
-   c=color(rand(185,245),rand(75,155),rand(155,220));
-  }
-
-  pts.push({x,y,z,c,s:rand(.65,1.35)});
- }
- return pts;
-}
-
-// 地面粉红色光环
-function generateGround(){
- const pts=[];
- const rings=[4.6,6,7.4,8.8,10.2,11.4];
-
- for(let i=0;i<GROUND_POINTS;i++){
-  const r=rand(-.3,.3)+rings[
-   Math.floor(Math.random()*rings.length)
-  ];
-  const a=Math.random()*TAU;
-
-  pts.push({
-   x:Math.cos(a)*r,
-   y:-.25,
-   z:Math.sin(a)*r,
-   c:color(rand(220,255),rand(100,190),rand(190,255)),
-   s:rand(.6,1.25)
-  });
- }
- return pts;
-}
-
-// 空中星点
-function generateStars(){
- const pts=[];
-
- for(let i=0;i<STAR_POINTS;i++){
-  pts.push({
-   x:rand(-18,18),
-   y:rand(3,18),
-   z:rand(-18,18),
-   c:color(255,rand(160,220),255),
-   s:rand(.5,1.2),
-   phase:rand(0,TAU)
-  });
- }
- return pts;
-}
-
-// 3D 爱心粒子
-function generateHeart(){
- const pts=[];
- let attempts=0;
-
- while(pts.length<HEART_POINTS && attempts<HEART_POINTS*200){
-  attempts++;
-
-  const x=rand(-1.3,1.3);
-  const y=rand(-1.4,1.4);
-
-  const f=(x*x+y*y-1)**3-x*x*y*y*y;
-  if(f>0)continue;
-
-  const factor=Math.max(.35,1.15-.5*Math.hypot(x,y));
-
-  pts.push({
-   x:x*.72,
-   y:TREE_HEIGHT+.05+(y+1)*.45,
-   z:rand(-.18,.18),
-   c:color(255,70+75*factor,175+80*factor),
-   s:rand(.75,1.3)
-  });
- }
- return pts;
-}
-
-const tree=generateTree();
-const ground=generateGround();
-const stars=generateStars();
-const heart=generateHeart();
-const all=[...tree,...ground,...stars,...heart];
-
-// 10 片前景大雪花
-function makeSnow(initial=false){
- return {
-  x:rand(0,W),
-  y:initial?rand(0,H):rand(-80,-10),
-  r:rand(7,13),
-  speed:rand(30,45),
-  drift:rand(-12,12),
-  phase:rand(0,TAU)
- };
-}
-const snow=Array.from({length:SNOW_POINTS},()=>makeSnow(true));
-
-// 3D 相机投影
-function project(p,cosA,sinA,cx,cy,scale,time){
- const xz=p.x*cosA-p.z*sinA;
- const zz=p.x*sinA+p.z*cosA;
-
- const cp=Math.cos(PITCH);
- const sp=Math.sin(PITCH);
-
- const yp=p.y*cp-zz*sp-CAM_HEIGHT;
- const zp=p.y*sp+zz*cp+CAM_DIST;
-
- if(zp<=.1)return null;
-
- const f=scale/zp;
- const pulse=p.phase===undefined?1:
-  .78+.22*Math.sin(time*.002+p.phase);
-
- return {
-  x:cx+xz*f,
-  y:cy-yp*f,
-  depth:zp,
-  size:Math.max(.55,p.s*(3.6-zp*.13)*pulse),
-  c:p.c
- };
-}
-
-// 六角雪花
-function drawSnowflake(f){
- ctx.save();
- ctx.translate(f.x,f.y);
- ctx.rotate(Math.sin(f.phase)*.18);
- ctx.strokeStyle="rgba(255,220,245,.9)";
- ctx.lineWidth=1.5;
- ctx.shadowColor="#ff9cda";
- ctx.shadowBlur=12;
-
- for(let i=0;i<6;i++){
-  ctx.rotate(Math.PI/3);
-  ctx.beginPath();
-  ctx.moveTo(0,-f.r);
-  ctx.lineTo(0,f.r);
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(0,-f.r*.65);
-  ctx.lineTo(-f.r*.22,-f.r*.42);
-  ctx.moveTo(0,-f.r*.65);
-  ctx.lineTo(f.r*.22,-f.r*.42);
-  ctx.stroke();
- }
- ctx.restore();
-}
-
-const buffer=[];
-
-function animate(time){
- if(time-lastTime<33){
-  requestAnimationFrame(animate);
-  return;
- }
-
- const dt=Math.min(.04,(time-(lastTime||time))/1000);
- lastTime=time;
-
- ctx.fillStyle="#08040c";
- ctx.fillRect(0,0,W,H);
-
- const glow=ctx.createRadialGradient(
-  W/2,H*.55,10,W/2,H*.55,Math.min(W,H)*.72
- );
- glow.addColorStop(0,"rgba(160,25,110,.3)");
- glow.addColorStop(1,"rgba(5,2,10,0)");
-
- ctx.fillStyle=glow;
- ctx.fillRect(0,0,W,H);
-
- const cx=W/2;
- const cy=H*.62;
- const scale=Math.min(H*.63,W*.78);
-
- const ca=Math.cos(angle);
- const sa=Math.sin(angle);
-
- // 星点闪烁
- for(const s of stars){
-  const alpha=.35+.45*(.5+.5*Math.sin(time*.0015+s.phase));
-  ctx.globalAlpha=alpha;
-  ctx.fillStyle=s.c;
-  ctx.fillRect((s.x/36+.5)*W,H*(1-s.y/22),s.s,s.s);
- }
- ctx.globalAlpha=1;
-
- // 所有粒子进行 3D 投影
- buffer.length=0;
-
- for(const p of all){
-  const q=project(p,ca,sa,cx,cy,scale,time);
-  if(q && q.x>-5 && q.x<W+5 && q.y>-5 && q.y<H+5){
-   buffer.push(q);
-  }
- }
-
- // 深度排序
- buffer.sort((a,b)=>b.depth-a.depth);
-
- // 绘制 3D 粒子
- for(const p of buffer){
-  ctx.fillStyle=p.c;
-  ctx.beginPath();
-  ctx.arc(p.x,p.y,p.size,0,TAU);
-  ctx.fill();
- }
-
- // 树顶星星
- const starY=cy-
-  (TREE_HEIGHT*Math.cos(PITCH)-CAM_HEIGHT)*
-  (scale/(TREE_HEIGHT*Math.sin(PITCH)+CAM_DIST));
-
- ctx.save();
- ctx.translate(cx,starY-9);
- ctx.shadowColor="#ff9cdb";
- ctx.shadowBlur=24;
- ctx.fillStyle="#fff0fa";
- ctx.font="32px Georgia";
- ctx.textAlign="center";
- ctx.fillText("✦",0,0);
- ctx.restore();
-
- // 雪花移动
- for(const f of snow){
-  f.y+=f.speed*dt;
-  f.x+=(f.drift+Math.sin(time*.0008+f.phase)*8)*dt;
-  f.phase+=dt*.5;
-
-  if(f.y>H+35)Object.assign(f,makeSnow());
-  drawSnowflake(f);
- }
-
- if(!dragging)angle+=.0045*(dt*60);
-
- requestAnimationFrame(animate);
-}
-
-// 鼠标和手机触摸旋转
-canvas.addEventListener("pointerdown",e=>{
- dragging=true;
- lastX=e.clientX;
- canvas.setPointerCapture(e.pointerId);
-});
-
-canvas.addEventListener("pointermove",e=>{
- if(!dragging)return;
- angle+=(e.clientX-lastX)*.008;
- lastX=e.clientX;
-});
-
-canvas.addEventListener("pointerup",()=>dragging=false);
-canvas.addEventListener("pointercancel",()=>dragging=false);
-
-requestAnimationFrame(animate);
+(()=>{'use strict';
+const canvas=document.getElementById('gl'),status=document.getElementById('status'),errorBox=document.getElementById('error');
+const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
+if(!gl){errorBox.style.display='grid';errorBox.textContent='此浏览器或设备不支持 WebGL 2。请使用最新版 Chrome、Edge、Safari 或 Firefox 打开。';return;}
+const EXT=gl.getExtension('EXT_color_buffer_float'),FLOAT_LINEAR=gl.getExtension('OES_texture_float_linear');
+// 固定种子随机数；保留原始程序各类粒子的数量、空间分布与配色规则。
+function RNG(seed){this.s=seed>>>0} RNG.prototype.next=function(){let t=this.s+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};
+const rng=new RNG(20241225),TAU=Math.PI*2,H=2.92,R0=1.52,BASE=-.34,TIERS=8;
+const rand=(a,b)=>a+(b-a)*rng.next(),smooth=(a,b,x)=>{let t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const LEAF=[[0,[.14,.92,.22]],[.26,[.05,.92,.40]],[.46,[.10,.86,.74]],[.66,[.30,.62,1]],[.84,[.74,.36,1]],[1,[1,.42,.78]]],TRUNK=[[0,[.95,.42,.16]],[.45,[1,.74,.28]],[.75,[1,.55,.55]],[1,[.92,.42,.92]]],GROUND=[[0,[.60,.78,1]],[.55,[.78,.88,1]],[1,[1,.80,.94]]];
+function palette(stops,t){t=Math.max(0,Math.min(1,t));for(let i=0;i<stops.length-1;i++){let [a,c]=stops[i],[b,d]=stops[i+1];if(t<=b){let k=(t-a)/(b-a);return[c[0]*(1-k)+d[0]*k,c[1]*(1-k)+d[1]*k,c[2]*(1-k)+d[2]*k]}}return stops.at(-1)[1].slice()}
+function gauss(){let u=Math.max(1e-9,rng.next()),v=rng.next();return Math.sqrt(-2*Math.log(u))*Math.cos(TAU*v)}
+const positions=[],colors=[],sizes=[],phases=[],pos0=[];
+function pushParticle(p,c,s,phase){positions.push(...p);colors.push(...c);sizes.push(s);phases.push(phase===undefined?rng.next():phase)}
+// 树叶：8 层下垂裙边，原文件默认 300,000。
+let counts=[],step=H/TIERS;for(let k=0;k<TIERS;k++){let y0=k*step*.94,r0=R0*Math.max(0,1-y0/H)**.92;counts.push(Math.max(6000,r0*step))}let sum=counts.reduce((a,b)=>a+b,0);counts=counts.map(v=>Math.floor(v/sum*300000));
+for(let k=0;k<TIERS;k++){let m=counts[k],y0=k*step*.94,y1=y0+step*1.26,r0=R0*Math.max(.06,1-y0/H)**.92,r1=r0*.5;for(let j=0;j<m;j++){let u=rng.next()**.78,q=rng.next()**.62,ang=rand(0,TAU)+k*.55,rr=(r1+(r0-r1)*u**1.2*q);let droop=.20*q**2.2*(.35+.65*u),yy=y0+(y1-y0)*u-droop+gauss()*.010,xx=rr*Math.cos(ang)+gauss()*.008,zz=rr*Math.sin(ang)+gauss()*.008,t=Math.max(0,Math.min(1,yy/H));let shrink=1-.55*smooth(.90,1,yy/H);xx*=shrink;zz*=shrink;t=Math.max(0,Math.min(1,t+.055*Math.sin(2*ang)));let col=palette(LEAF,t),gray=(col[0]+col[1]+col[2])/3;col=col.map(v=>Math.max(0,Math.min(1,gray+(v-gray)*1.55)));let rim=smooth(.70,1,q),bri=(.52+.62*rim+.26*rng.next())*(.78+.42*(1-t)),edge=smooth(.78,1,u),tipw=rim*edge;bri*=.68+1.60*tipw;col=col.map(v=>v*bri);let lamp=rng.next()<.045;if(lamp)col=[1,.78,.34].map(v=>v*(.55+.45*rng.next()));let size=.85+.95*rng.next()+.5*rim+.55*tipw+(lamp?.9:0);pushParticle([xx,yy,zz],col,size)}}
+const leafCount=positions.length/3;
+// 树干 22,000。
+for(let i=0;i<22000;i++){let ty=BASE+rng.next()**.85*(.16-BASE),th=rand(0,TAU),tn=(ty-BASE)/(.16-BASE),tr=.098*(1-.42*tn)*(.30+.70*rng.next()**.45),col=palette(TRUNK,tn*.55),grain=.45+.55*Math.abs(Math.sin(ty*26+th*3)),topfade=Math.max(0,Math.min(1,(.16-ty)/.055))**.6,tb=(.13+.24*rng.next())*grain*topfade;col=col.map((v,j)=>(v*.55+[.55,.30,.10][j]*.55)*tb);pushParticle([tr*Math.cos(th),ty,tr*Math.sin(th)],col,.9+1.1*rng.next())}
+// 地面 26,000 粒子及三圈亮环。
+for(let i=0;i<26000;i++){let gr=3.05*Math.sqrt(rng.next()),ga=rand(0,TAU),gy=BASE+gauss()*.012+.10*Math.exp(-((gr/.9)**2)),gk=Math.exp(-((gr/1.15)**2)),col=palette(GROUND,gr/3.2),gb=(.012+.26*gk)*(.45+.75*rng.next());for(let [rr,wd,gain] of [[.88,.03,26],[1.38,.032,20],[1.86,.036,12]])if(Math.abs(gr-rr)<wd)gb*=gain;pushParticle([gr*Math.cos(ga),gy,gr*Math.sin(ga)],col.map(v=>v*gb),.75+1.25*rng.next())}
+// 初始积雪毯 160,000。
+for(let i=0;i<160000;i++){let r=4.8*Math.sqrt(rng.next()),a=rand(0,TAU),y=BASE+.004+.018*rng.next()**2+.075*Math.exp(-((r/1)**2))+.010*Math.sin(a*7)*Math.exp(-((r/1.6)**2)),edge=Math.max(0,Math.min(1,(4.8-r)/(4.8*.55)));edge=edge*edge*(3-2*edge);let col=palette(GROUND,r/4.2),b=(.070+.280*edge)*(.45+.85*rng.next()),spark=rng.next()<.06,clump=rng.next()<.03;if(spark)b*=3.6;col=col.map(v=>v*b);let sz=1.70+2.4*rng.next()+(spark?.7:0)+(clump?1.2:0);pushParticle([r*Math.cos(a),y,r*Math.sin(a)],col,sz)}
+// 独立三圈光环：20,000 粒子。
+for(let [rr,wd,gain,n] of [[.70,.014,1.15,8000],[1.08,.016,.95,7000],[1.44,.018,.70,5000]])for(let i=0;i<n;i++){let a=rand(0,TAU),r=rr+.055*Math.sin(3*a+1.1)+gauss()*wd,y=BASE+gauss()*.006,col=palette(GROUND,r/2.3).map(v=>v*(.10+.16*rng.next())*gain);pushParticle([r*Math.cos(a),y,r*Math.sin(a)],col,.9+1.3*rng.next())}
+// 3D 粉色爱心 30,000 粒子。
+let heartN=0;while(heartN<30000){let u=rand(-1.35,1.35),v=rand(-1.35,1.15),f=(u*u+v*v-1)**3-u*u*v*v*v;if(f>0)continue;let shell=rng.next()**.55,x=u*.235*(.55+.45*shell),y=v*.235*(.55+.45*shell),z=gauss()*.052*(.35+.65*shell),r=Math.hypot(x,z),core=Math.exp(-((r/.115)**2))*.75,mul=.85+.55*rng.next(),col=[1,.30,.62].map(q=>q*mul).map((q,j)=>q+core*[1,.85,.95][j]),sz=1+1.5*rng.next()+2.2*core;pushParticle([x,H+.34+y,z],col,sz);heartN++}
+// 空气尘埃 12,000。
+for(let i=0;i<12000;i++){let r=3.1*Math.sqrt(rng.next()),a=rand(0,TAU),y=BASE+rng.next()**.75*4.3,col=palette(LEAF,Math.max(0,Math.min(1,y/3.6))).map(v=>v*.10);pushParticle([r*Math.cos(a),y,r*Math.sin(a)],col,.6+1.1*rng.next())}
+const N=sizes.length;
+// 与原版相同的膨胀、扰动起始粒子云。
+for(let i=0;i<N;i++){let x=positions[i*3],y=positions[i*3+1],z=positions[i*3+2],sc=1.75+.85*rng.next();pos0.push((x)*sc+gauss()*.28,1.30+(y-1.30)*sc+gauss()*.28,z*sc+gauss()*.28)}
+const treeData=new Float32Array(N*11);for(let i=0;i<N;i++){let o=i*11;treeData[o]=pos0[i*3];treeData[o+1]=pos0[i*3+1];treeData[o+2]=pos0[i*3+2];treeData[o+3]=positions[i*3];treeData[o+4]=positions[i*3+1];treeData[o+5]=positions[i*3+2];treeData[o+6]=colors[i*3];treeData[o+7]=colors[i*3+1];treeData[o+8]=colors[i*3+2];treeData[o+9]=sizes[i];treeData[o+10]=phases[i]}
+// 叶面星星 2,600，按外缘权重抽样。
+let sparkData=new Float32Array(2600*11);for(let i=0;i<2600;i++){let idx=Math.floor(rng.next()*leafCount),p=idx*3,x=positions[p],y=positions[p+1],z=positions[p+2],r=Math.max(Math.hypot(x,z),1e-4),out=.012+.030*rng.next();x+=x/r*out;z+=z/r*out;y+=.010+.026*rng.next();let tint=palette(LEAF,Math.max(0,Math.min(1,y/H))),col=tint.map((v,j)=>v*.22+[1,.94,.88][j]*.78),pick=rng.next();if(pick<.30)col=[1,.74,.26];else if(pick<.44)col=[1,.46,.78];else if(pick<.56)col=[.34,.86,1];col=col.map(v=>v*(.72+.46*rng.next()));let size=1.05+.85*rng.next(),hero=rng.next()<.09;if(hero){size*=1.75;col=col.map(v=>Math.min(2.2,v*1.45+.18))}let phase=rng.next(),o=i*11;let sc=1.75+.85*rng.next();sparkData[o]=pos0[idx*3];sparkData[o+1]=pos0[idx*3+1];sparkData[o+2]=pos0[idx*3+2];sparkData[o+3]=x;sparkData[o+4]=y;sparkData[o+5]=z;sparkData[o+6]=col[0];sparkData[o+7]=col[1];sparkData[o+8]=col[2];sparkData[o+9]=size;sparkData[o+10]=phase}
+// 星空 5,200。
+let skyData=new Float32Array(5200*11);for(let i=0;i<5200;i++){let th=rand(0,TAU),el=Math.asin(rand(-1,1)),rad=rand(9,20),p=[rad*Math.cos(el)*Math.cos(th),rad*Math.cos(el)*Math.sin(th)*.85+1.4,rad*Math.sin(el)],sb=rng.next()**2.6,col=[.72+.28*rng.next(),.80+.20*rng.next(),1-.08*rng.next()].map(v=>v*(.30+2.2*sb)),o=i*11;skyData.set([p[0],p[1],p[2],p[0],p[1],p[2],...col,.9+2.2*rng.next(),rng.next()],o)}
+// 动态雪 26,000。
+let snowData=new Float32Array(26000*6);for(let i=0;i<26000;i++){let r=4.8*Math.sqrt(rng.next()),a=rand(0,TAU),top=BASE+5.4*(.30+.70*rng.next()),o=i*6;snowData[o]=r*Math.cos(a);snowData[o+1]=top;snowData[o+2]=r*Math.sin(a)*.88;snowData[o+3]=rng.next();snowData[o+4]=rng.next();snowData[o+5]=1+3.6*rng.next()**2.3}
+
+const VS_POINT=`#version 300 es
+precision highp float;uniform mat4 u_view,u_proj;uniform float u_time,u_px,u_atten,u_gain,u_form;in vec3 in_pos0,in_pos,in_color;in float in_size,in_phase;out vec3 v_col;void main(){float f=clamp((u_form-in_phase*.30)/.70,0.,1.);f=f*f*(3.-2.*f);vec3 p=mix(in_pos0,in_pos,f);float sw=.010*f;p.x+=sw*sin(u_time*.9+in_phase*6.2831853);p.z+=sw*cos(u_time*.8+in_phase*6.2831853);p.y+=.008*f*sin(u_time*.6+in_phase*12.);vec4 vp=u_view*vec4(p,1.);gl_Position=u_proj*vp;float att=mix(1.,3./max(.7,-vp.z),u_atten);gl_PointSize=clamp(in_size*u_px*att,1.,30.);float tw=.80+.28*sin(u_time*2.3+in_phase*6.2831853);float depth=clamp((-vp.z-3.)/5.,0.,1.);vec3 haze=mix(vec3(1.),vec3(.66,.70,.95),depth*.45);float fade=(1.-.60*depth)*clamp(1.20-.10*max(0.,-vp.z-5.),.45,1.20);v_col=in_color*haze*(u_gain*tw*fade*(.25+.75*f));}`;
+const FS_POINT=`#version 300 es
+precision highp float;in vec3 v_col;out vec4 f_color;void main(){vec2 q=gl_PointCoord*2.-1.;float r2=dot(q,q);if(r2>1.)discard;float a=exp(-r2*7.)+.30*exp(-r2*1.6);f_color=vec4(v_col*a,1.);}`;
+const VS_SPARK=`#version 300 es
+precision highp float;uniform mat4 u_view,u_proj;uniform float u_time,u_px,u_form,u_gain;in vec3 in_pos0,in_pos,in_color;in float in_size,in_phase;out vec3 v_col;void main(){float f=clamp((u_form-in_phase*.30)/.70,0.,1.);f=f*f*(3.-2.*f);vec3 p=mix(in_pos0,in_pos,f);p.x+=.010*f*sin(u_time*.9+in_phase*6.2831853);p.z+=.010*f*cos(u_time*.8+in_phase*6.2831853);p.y+=.008*f*sin(u_time*.6+in_phase*12.);vec4 vp=u_view*vec4(p,1.);gl_Position=u_proj*vp;float pulse=pow(.5+.5*sin(u_time*(1.45+2.10*in_phase)+in_phase*37.),5.);float tw=.28+1.55*pulse;float att=20./max(2.,-vp.z);gl_PointSize=clamp(in_size*u_px*att*(.72+.55*pulse),1.5,30.);v_col=in_color*u_gain*tw*(.15+.85*f);}`;
+const FS_SPARK=`#version 300 es
+precision highp float;in vec3 v_col;out vec4 f_color;void main(){vec2 q=gl_PointCoord*2.-1.;float r2=dot(q,q);if(r2>1.)discard;float ax=abs(q.x),ay=abs(q.y);float sx=exp(-ax*ax*90.)*exp(-ay*ay*1.6),sy=exp(-ay*ay*90.)*exp(-ax*ax*1.6);float u1=(q.x+q.y)*.7071,v1=(q.x-q.y)*.7071;float d1=exp(-u1*u1*190.)*exp(-v1*v1*3.4),d2=exp(-v1*v1*190.)*exp(-u1*u1*3.4),core=.80*exp(-r2*30.)+.22*exp(-r2*5.);float a=(sx+sy)*.62+(d1+d2)*.13+core;f_color=vec4(v_col*a,1.);}`;
+const VS_SNOW=`#version 300 es
+precision highp float;uniform mat4 u_view,u_proj;uniform float u_time,u_px,u_gain,u_ground;in vec3 in_base;in vec2 in_rand;in float in_size;out vec3 v_col;void main(){float speed=mix(.42,1.05,in_rand.x),top=in_base.y,fall=max(.30,(top-u_ground)/speed),land=1.80+2.60*in_rand.y,cycle=fall+land,tt=mod(u_time+in_rand.x*43.7+in_rand.y*19.3,cycle),f=clamp(tt/fall,0.,1.);float sw=.26*(.25+.75*f),ang=in_rand.x*6.2831853+in_rand.y*7.+f*4.8;vec3 p;p.x=in_base.x+cos(ang)*sw;p.z=in_base.z+sin(ang*1.29+in_rand.y*6.2831853)*sw;p.y=mix(top,u_ground+.010+.075*in_rand.y*in_rand.y,f);float live=tt-fall,a=1.-smoothstep(land*.70,land,live),landed=step(.9999,f),tw=.82+.30*sin(u_time*3.1+in_rand.x*31.);vec4 vp=u_view*vec4(p,1.);gl_Position=u_proj*vp;float att=2.5/max(1.,-vp.z);gl_PointSize=clamp(in_size*u_px*att*(1.+.25*landed),1.,14.);float depth=clamp((-vp.z-3.)/5.,0.,1.);vec3 haze=mix(vec3(1.),vec3(.62,.68,.94),depth*.50);float fade=(1.-.55*depth)*clamp(1.15-.09*max(0.,-vp.z-5.),.45,1.15);vec3 col=mix(vec3(.94,.97,1.),vec3(.70,.83,1.),in_rand.y);v_col=col*haze*(u_gain*.85*tw*a*fade*(1.+.40*landed));}`;
+const FS_SNOW=FS_POINT;
+const VS_FULL=`#version 300 es
+precision highp float;in vec2 in_pos;out vec2 v_uv;void main(){v_uv=in_pos*.5+.5;gl_Position=vec4(in_pos,0.,1.);}`;
+const FS_BG=`#version 300 es
+precision highp float;uniform vec2 u_res;uniform float u_time;in vec2 v_uv;out vec4 f_color;void main(){vec2 p=(v_uv-.5)*vec2(u_res.x/u_res.y,1.);float d=length(p);vec3 c=mix(vec3(.0028,.0038,.0115),vec3(.0002,.0003,.0018),smoothstep(.05,1.,d));vec2 n1=p-vec2(-.30,.26);c+=vec3(.10,.06,.34)*exp(-dot(n1,n1)*6.)*.12;vec2 n2=p-vec2(.34,.10);c+=vec3(.02,.10,.30)*exp(-dot(n2,n2)*9.)*.10;vec2 n3=p-vec2(0.,.34);c+=vec3(.34,.10,.26)*exp(-dot(n3,n3)*26.)*.16;float h=smoothstep(-.16,-.34,p.y);c+=vec3(.02,.04,.10)*h*.20;f_color=vec4(c,1.);}`;
+const FS_BRIGHT=`#version 300 es
+precision highp float;uniform sampler2D u_src;uniform float u_thresh;in vec2 v_uv;out vec4 f_color;void main(){vec3 c=texture(u_src,v_uv).rgb;float l=max(max(c.r,c.g),c.b),k=max(0.,l-u_thresh)/max(.0001,l);f_color=vec4(c*k,1.);}`;
+const FS_BLUR=`#version 300 es
+precision highp float;uniform sampler2D u_src;uniform vec2 u_dir;in vec2 v_uv;out vec4 f_color;void main(){vec3 c=texture(u_src,v_uv).rgb*.227027;c+=(texture(u_src,v_uv+u_dir*1.384615).rgb+texture(u_src,v_uv-u_dir*1.384615).rgb)*.316216;c+=(texture(u_src,v_uv+u_dir*3.230769).rgb+texture(u_src,v_uv-u_dir*3.230769).rgb)*.070270;f_color=vec4(c,1.);}`;
+const FS_COMP=`#version 300 es
+precision highp float;uniform sampler2D u_scene,u_b1,u_b2,u_b3,u_b4;uniform vec2 u_res;uniform float u_expo;in vec2 v_uv;out vec4 f_color;vec3 aces(vec3 x){const float a=2.51,b=.03,c=2.43,d=.59,e=.14;return clamp((x*(a*x+b))/(x*(c*x+d)+e),0.,1.);}void main(){vec2 dv=v_uv-.5;float r2=dot(dv,dv);vec2 off=dv*(r2*.0035);vec3 c;c.r=texture(u_scene,v_uv+off).r;c.g=texture(u_scene,v_uv).g;c.b=texture(u_scene,v_uv-off).b;vec3 bl=texture(u_b1,v_uv).rgb*.80+texture(u_b2,v_uv).rgb*.56+texture(u_b3,v_uv).rgb*.34+texture(u_b4,v_uv).rgb*.30;c=aces((c+bl)*u_expo);c*=1.-.40*smoothstep(.20,.80,r2*1.6);c=pow(c,vec3(.4545));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);c+=(n-.5)/255.;f_color=vec4(c,1.);}`;
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
+function program(vs,fs){let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));return p}
+function makeProgram(vs,fs,attrs){let p=program(vs,fs),loc={};for(let a of attrs)loc[a]=gl.getAttribLocation(p,a);return{p,loc,u:n=>gl.getUniformLocation(p,n)}}
+const pt=makeProgram(VS_POINT,FS_POINT,['in_pos0','in_pos','in_color','in_size','in_phase']),spark=makeProgram(VS_SPARK,FS_SPARK,['in_pos0','in_pos','in_color','in_size','in_phase']),snow=makeProgram(VS_SNOW,FS_SNOW,['in_base','in_rand','in_size']),bg=makeProgram(VS_FULL,FS_BG,['in_pos']),bright=makeProgram(VS_FULL,FS_BRIGHT,['in_pos']),blur=makeProgram(VS_FULL,FS_BLUR,['in_pos']),comp=makeProgram(VS_FULL,FS_COMP,['in_pos']);
+function bindData(data,prog,stride,offsets){let vao=gl.createVertexArray(),buf=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);for(let [name,size,off] of offsets){let l=prog.loc[name];if(l<0)continue;gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,stride*4,off*4)}gl.bindVertexArray(null);return{vao,count:data.length/stride}}
+const tree=bindData(treeData,pt,11,[['in_pos0',3,0],['in_pos',3,3],['in_color',3,6],['in_size',1,9],['in_phase',1,10]]),sky=bindData(skyData,pt,11,[['in_pos0',3,0],['in_pos',3,3],['in_color',3,6],['in_size',1,9],['in_phase',1,10]]),sparks=bindData(sparkData,spark,11,[['in_pos0',3,0],['in_pos',3,3],['in_color',3,6],['in_size',1,9],['in_phase',1,10]]),snowVAO=bindData(snowData,snow,6,[['in_base',3,0],['in_rand',2,3],['in_size',1,5]]);
+const quadVAO=gl.createVertexArray(),quadBuf=gl.createBuffer();gl.bindVertexArray(quadVAO);gl.bindBuffer(gl.ARRAY_BUFFER,quadBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);let qloc=bg.loc.in_pos;gl.enableVertexAttribArray(qloc);gl.vertexAttribPointer(qloc,2,gl.FLOAT,false,0,0);gl.bindVertexArray(null);
+function target(w,h){let tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,(EXT&&FLOAT_LINEAR)?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,(EXT&&FLOAT_LINEAR)?gl.LINEAR:gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,(EXT&&FLOAT_LINEAR)?gl.RGBA16F:gl.RGBA8,w,h,0,gl.RGBA,(EXT&&FLOAT_LINEAR)?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,null);let f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw new Error('无法建立 Bloom 帧缓冲');return{tex,f,w,h}}
+let scene,levels=[];function setupTargets(w,h){scene=target(w,h);levels=[];for(let div of [2,4,8,16]){let tw=Math.max(2,w>>Math.log2(div)),th=Math.max(2,h>>Math.log2(div));levels.push({a:target(tw,th),b:target(tw,th)})}gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+function matPerspective(fovy,aspect,near,far){let f=1/Math.tan(fovy*Math.PI/360),nf=1/(near-far),o=new Float32Array(16);o[0]=f/aspect;o[5]=f;o[10]=(far+near)*nf;o[11]=-1;o[14]=2*far*near*nf;return o}
+function lookAt(eye,center){let z=[eye[0]-center[0],eye[1]-center[1],eye[2]-center[2]],zl=Math.hypot(...z);z=z.map(v=>v/zl);let x=[z[2],0,-z[0]],xl=Math.hypot(...x);x=x.map(v=>v/xl);let y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]],o=new Float32Array(16);o[0]=x[0];o[1]=y[0];o[2]=z[0];o[4]=x[1];o[5]=y[1];o[6]=z[1];o[8]=x[2];o[9]=y[2];o[10]=z[2];o[12]=-(x[0]*eye[0]+x[1]*eye[1]+x[2]*eye[2]);o[13]=-(y[0]*eye[0]+y[1]*eye[1]+y[2]*eye[2]);o[14]=-(z[0]*eye[0]+z[1]*eye[1]+z[2]*eye[2]);o[15]=1;return o}
+let az=.30,el=.26,dist=7,form=0,time=0,spin=true,showHint=true,last=0,drag=false,lastX=0,lastY=0,pointers=new Map(),baseDist=0,pinchStart=0;
+function uniforms(prog,vals){gl.useProgram(prog.p);for(let [n,v] of Object.entries(vals)){let l=prog.u(n);if(l===null)continue;if(typeof v==='number')gl.uniform1f(l,v);else if(v.length===2)gl.uniform2fv(l,v);else if(v.length===16)gl.uniformMatrix4fv(l,false,v)}}
+function drawParticles(item,prog){gl.bindVertexArray(item.vao);gl.drawArrays(gl.POINTS,0,item.count);gl.bindVertexArray(null)}
+function fullscreen(prog,targetObj,w,h){gl.bindFramebuffer(gl.FRAMEBUFFER,targetObj?targetObj.f:null);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.useProgram(prog.p);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null)}
+function bindTex(prog,name,tex,unit){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.uniform1i(prog.u(name),unit)}
+function render(t){let w=canvas.width,h=canvas.height;gl.bindFramebuffer(gl.FRAMEBUFFER,scene.f);gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);uniforms(bg,{u_res:[w,h],u_time:t});fullscreen(bg,scene,w,h);
+let ce=Math.cos(el),eye=[dist*ce*Math.sin(az),1.46+dist*Math.sin(el),dist*ce*Math.cos(az)],view=lookAt(eye,[0,1.46,0]),proj=matPerspective(36,w/h,.05,80),px=Math.max(.6,h/720);
+gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);uniforms(pt,{u_view:view,u_proj:proj,u_time:t,u_px:px,u_form:form,u_atten:0,u_gain:.66*1.15});drawParticles(sky,pt);uniforms(pt,{u_view:view,u_proj:proj,u_time:t,u_px:px,u_form:form,u_atten:1,u_gain:.66});drawParticles(tree,pt);uniforms(spark,{u_view:view,u_proj:proj,u_time:t,u_px:px,u_form:form,u_gain:.66*1.05});drawParticles(sparks,spark);uniforms(snow,{u_view:view,u_proj:proj,u_time:t,u_px:px,u_gain:.66,u_ground:BASE});drawParticles(snowVAO,snow);gl.disable(gl.BLEND);
+// 原版四级降采样、多尺度高斯模糊 Bloom。
+let prev=scene;for(let i=0;i<levels.length;i++){let L=levels[i],a=L.a,b=L.b;gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.viewport(0,0,a.w,a.h);gl.useProgram(bright.p);bindTex(bright,'u_src',prev.tex,0);gl.uniform1f(bright.u('u_thresh'),i===0?.62:0);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,b.f);gl.viewport(0,0,b.w,b.h);gl.useProgram(blur.p);bindTex(blur,'u_src',a.tex,0);gl.uniform2f(blur.u('u_dir'),1/a.w,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.useProgram(blur.p);bindTex(blur,'u_src',b.tex,0);gl.uniform2f(blur.u('u_dir'),0,1/a.h);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);prev=a}
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.useProgram(comp.p);bindTex(comp,'u_scene',scene.tex,0);for(let i=0;i<4;i++)bindTex(comp,'u_b'+(i+1),levels[i].a.tex,i+1);gl.uniform2f(comp.u('u_res'),w,h);gl.uniform1f(comp.u('u_expo'),1);gl.bindVertexArray(quadVAO);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.bindVertexArray(null)}
+function resize(){let dpr=Math.min(devicePixelRatio||1,1.5),w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;setupTargets(w,h)}}
+function frame(ms){let now=ms*.001,dt=last?Math.min(.05,now-last):0;last=now;if(spin)az+=dt*.10;time+=dt;form=Math.min(1,form+dt*.24);render(time);requestAnimationFrame(frame)}
+canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);canvas.setPointerCapture(e.pointerId);if(pointers.size===1){drag=true;lastX=e.clientX;lastY=e.clientY}else if(pointers.size===2){let a=[...pointers.values()];pinchStart=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);baseDist=dist}});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===1&&drag){az-=(e.clientX-lastX)*.006;el=Math.max(-.55,Math.min(1.10,el+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY}else if(pointers.size===2){let a=[...pointers.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pinchStart>0)dist=Math.max(2.4,Math.min(12,baseDist*pinchStart/d))}});
+function endPointer(e){pointers.delete(e.pointerId);drag=false;if(pointers.size===1){let p=[...pointers.values()][0];lastX=p[0];lastY=p[1];drag=true}}canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);canvas.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(2.4,Math.min(12,dist*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();spin=!spin}else if(e.key.toLowerCase()==='f'){az=.30;el=.26;dist=7}else if(e.key.toLowerCase()==='h'){showHint=!showHint;document.getElementById('hint').style.display=showHint?'block':'none'}});
+try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N.toLocaleString()} particles`;requestAnimationFrame(frame)}catch(e){errorBox.style.display='grid';errorBox.textContent='渲染初始化失败：'+e.message;console.error(e)}
+})();
 </script>
-</body>
-</html>
-
+<script>
+(()=>{
+  const audio=document.getElementById('christmasAudio');
+  const toggle=document.getElementById('musicToggle');
+  const fileInput=document.getElementById('musicFile');
+  const volume=document.getElementById('musicVolume');
+  const pathInput=document.getElementById('musicPath');
+  const status=document.getElementById('musicStatus');
+  const loadPath=document.getElementById('loadMusicPath');
+  let localObjectUrl=null;
+  audio.volume=Number(volume.value);
+  function showStatus(message){status.textContent=message}
+  async function playMusic(){
+    if(!audio.src){showStatus('请先选择音乐文件，或载入 GitHub 音乐路径。');return;}
+    try{await audio.play();toggle.textContent='❚❚ 暂停音乐';showStatus('正在播放 · 音乐会循环播放');}
+    catch(err){toggle.textContent='▶ 播放音乐';showStatus('浏览器阻止了自动播放，请再点击一次「播放音乐」。');}
+  }
+  toggle.addEventListener('click',()=>{if(audio.paused)playMusic();else{audio.pause();toggle.textContent='▶ 继续播放';showStatus('音乐已暂停');}});
+  volume.addEventListener('input',()=>{audio.volume=Number(volume.value)});
+  fileInput.addEventListener('change',()=>{
+    const file=fileInput.files&&fileInput.files[0];if(!file)return;
+    if(localObjectUrl)URL.revokeObjectURL(localObjectUrl);
+    localObjectUrl=URL.createObjectURL(file);audio.src=localObjectUrl;audio.load();
+    showStatus('已选择：'+file.name+' · 点击播放音乐');playMusic();
+  });
+  loadPath.addEventListener('click',()=>{
+    const path=pathInput.value.trim();if(!path){showStatus('请先输入音乐文件路径。');return;}
+    if(localObjectUrl){URL.revokeObjectURL(localObjectUrl);localObjectUrl=null;}
+    audio.src=path;audio.load();showStatus('已载入路径：'+path+' · 点击播放音乐');playMusic();
+  });
+  audio.addEventListener('ended',()=>{toggle.textContent='▶ 播放音乐'});
+  audio.addEventListener('error',()=>{if(audio.src)showStatus('无法读取音乐。检查 GitHub 路径、文件名大小写及音频格式。');});
+})();
 </script>
-</body>
-</html>
+</body></html>
