@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;
+ background:radial-gradient(ellipse at center,#32152f,#090711 75%);
+ color:white;font-family:Georgia,serif;
+}
+canvas{display:block;position:fixed;inset:0}
+.message{
+ position:fixed;top:7%;width:100%;
+ text-align:center;pointer-events:none;
+ text-shadow:0 0 18px #ff80cf;
+}
+h1{font-size:clamp(27px,6vw,48px);color:#ffc4eb;margin:0 0 12px}
+p{font-size:17px;color:#ffe1f3}
+.hint{
+ position:fixed;bottom:5%;width:100%;
+ text-align:center;color:#f6b9df;font-size:13px;
+ pointer-events:none
+}
+</style>
+</head>
+<body>
+<div class="message">
+<h1>Merry Christmas, My Love ❤️</h1>
+<p>You make my world sparkle ✨</p>
+</div>
+<canvas id="tree"></canvas>
+<div class="hint">Touch & drag to rotate · Made with love 💗</div>
+<script>
+const c=document.getElementById('tree');
+const ctx=c.getContext('2d');
+let w,h,points=[],angle=0,drag=false,lastX=0;
+function resize(){
+ w=c.width=innerWidth*devicePixelRatio;
+ h=c.height=innerHeight*devicePixelRatio;
+ c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ w=innerWidth;h=innerHeight;
+}
+addEventListener('resize',resize);resize();
+for(let i=0;i<1100;i++){
+ let y=Math.random();
+ let a=Math.random()*Math.PI*2;
+ let r=(1-y)*125*Math.sqrt(Math.random());
+ points.push({y,a,r,s:Math.random()*2+0.5,
+ hue:Math.random()*35+310,phase:Math.random()*6.28});
+}
+let stars=Array.from({length:100},()=>({
+ x:Math.random(),y:Math.random(),s:Math.random()*2+0.5
+}));
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ let cx=w/2,cy=h*0.55;
+ stars.forEach(s=>{
+ ctx.fillStyle='rgba(255,210,245,.65)';
+ ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.s,0,Math.PI*2);ctx.fill();
+ });
+ let projected=points.map(p=>{
+ let a=p.a+angle;
+ let x=Math.cos(a)*p.r;
+ let z=Math.sin(a)*p.r;
+ let scale=430/(430+z);
+ return {x:cx+x*scale,y:cy-250*p.y*scale,
+ s:p.s*scale,z,h:p.hue,phase:p.phase};
+ }).sort((a,b)=>a.z-b.z);
+ projected.forEach(p=>{
+ let glow=.55+.45*Math.sin(Date.now()*.002+p.phase);
+ ctx.beginPath();
+ ctx.fillStyle=`hsla(${p.h},100%,${65+glow*20}%,${.55+glow*.4})`;
+ ctx.shadowBlur=10*glow;ctx.shadowColor='#ff70cf';
+ ctx.arc(p.x,p.y,p.s*(.7+glow*.4),0,Math.PI*2);
+ ctx.fill();
+ });
+ ctx.shadowBlur=0;
+ let top=cy-265;
+ ctx.fillStyle='#fff0a8';ctx.shadowBlur=25;
+ ctx.shadowColor='#ffd6fa';ctx.font='34px serif';
+ ctx.textAlign='center';ctx.fillText('★',cx,top);
+ ctx.shadowBlur=0;
+ // tree trunk
+ ctx.fillStyle='#bd729e';
+ ctx.fillRect(cx-9,cy+5,18,42);
+ angle+=drag?0:.003;
+ requestAnimationFrame(draw);
+}
+c.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});
+addEventListener('pointerup',()=>drag=false);
+addEventListener('pointermove',e=>{
+ if(drag){angle+=(e.clientX-lastX)*.009;lastX=e.clientX}
+});
+draw();
+</script>
+</body>
+</html>
