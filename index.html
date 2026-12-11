@@ -56,7 +56,9 @@
   <div class="audioRow"><span>音量</span><input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.65"></div>
   <div class="audioRow"><input id="musicPath" type="text" placeholder="GitHub 音乐路径，例如 music/song.mp3"><button id="loadMusicPath" type="button">载入</button></div>
   <div class="muted" id="musicStatus">正在尝试自动播放；若浏览器阻止，请点击「开启圣诞惊喜」开始音乐。</div>
-  <audio id="christmasAudio" src="./%23%20vidssave.com%20Anson%20Seabra%20-%20Christmas%20List%20(Official%20Lyric%20Video)%20128KBPS.mp3" loop preload="auto"></audio>
+  <audio id="christmasAudio"
+src="./music/music/christmas.mp3"
+loop preload="auto"></audio>
 </div>
 <script>
 (()=>{'use strict';
@@ -254,18 +256,6 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
       const firstPartDuration=firstMessage.length*charInterval+1100;
       setTimeout(()=>line.classList.add('reveal-final'),firstPartDuration);
     },10300);
-   <audio id="bgMusic" autoplay loop>
-  <source src="music/music/christmas.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-  const music = document.getElementById("bgMusic");
-
-  music.volume = 0.5;
-
-  window.addEventListener("load", () => {
-    music.play().catch(() => {
-      console.log("浏览器暂时阻止自动播放");
     });
   });
   });
