@@ -43,7 +43,7 @@
 <canvas id="gl"></canvas>
 <div id="meteorLayer" aria-hidden="true"></div>
 <div class="mini-tree left" aria-hidden="true"></div><div class="mini-tree right" aria-hidden="true"></div>
-<div id="intro"><div class="intro-card"><div>Merry Christmas</div><small>一份只属于我们两个人的圣诞惊喜</small><button id="startSurprise" type="button">✦ 开启圣诞惊喜 ✦</button></div></div>
+<div id="intro"><div class="intro-card"><div>Merry Christmas</div><small>小宝宝收</small><button id="startSurprise" type="button">✦ 点一下开启 ✦</button></div></div>
 <div id="title">Merry Christmas
 我最爱的爱人</div><div id="loveLine" aria-label="这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我\n我爱你小宝宝"></div><div class="float-heart" style="--x:12%;--s:18px;--d:18s;--delay:0s;--drift:30px">♥</div><div class="float-heart" style="--x:28%;--s:13px;--d:22s;--delay:3s;--drift:-25px">♥</div><div class="float-heart" style="--x:72%;--s:20px;--d:20s;--delay:1s;--drift:22px">♥</div><div class="float-heart" style="--x:88%;--s:15px;--d:24s;--delay:5s;--drift:-32px">♥</div><div id="hint">拖动旋转 · 滚轮 / 双指缩放 · 空格暂停旋转 · F 重置视角 · H 隐藏提示</div><div id="status">WebGL2 · initializing</div><div id="error"></div>
 <!-- MUSIC: Upload your song into the GitHub repository (for example music/song.mp3), then enter music/song.mp3 in the path box below. You may also select a local audio file for a preview on your own device. -->
@@ -196,7 +196,7 @@ try{resize();addEventListener('resize',resize);status.textContent=`WebGL2 · ${N
 <script>
 (()=>{
   // 前半段文字逐字慢慢出现；字符串中的 \n 会换行；最后一句稍后以粉色发光效果出现。
-  const firstMessage='这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我';
+  const firstMessage='这是我和你两个人的第一个圣诞节，愿以后的圣诞节里都可以让我以很多不同的方式陪着你，其实也是需要你陪着我,嘿嘿^ ^\n现在的你就在巴厘岛吧～在巴厘岛有没有开心呀～有没有想我呀～\n我今天依然很想你哦❤️很想很想你的那一种！\n希望圣诞和新年和以后都能带给你幸福和快乐\nSanta can‘t top you, my Xmas LOVE';
   const finalMessage='我爱你小宝宝';
   const line=document.getElementById('loveLine');
   const intro=document.getElementById('intro');
